@@ -1,52 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. Typing Effect Logic
-  const typingElement = document.getElementById('typing-text');
-  if (typingElement) {
-    const roles = [
-      "Data Analyst | AI & ML Engineer",
-      "Certified Cloud Computing Specialist",
-      "NLP & Deep Learning Expert",
-      "AWS re:Invent 2025 Attendee"
-    ];
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typeDelay = 100;
-
-    function type() {
-      const currentRole = roles[roleIndex];
-      
-      if (isDeleting) {
-        typingElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-        typeDelay = 50;
-      } else {
-        typingElement.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-        typeDelay = 100;
-      }
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        isDeleting = true;
-        typeDelay = 2000; // Pause at end of sentence
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typeDelay = 500; // Pause before typing new sentence
-      }
-
-      setTimeout(type, typeDelay);
-    }
-    
-    // Start typing effect slightly delayed to allow fade in
-    setTimeout(() => {
-        typingElement.style.opacity = '1';
-        type();
-    }, 1200);
-  }
-
-  // 2. Intersection Observer for Scroll Animations
+  // Intersection Observer for Scroll Animations
   const observerOptions = {
     threshold: 0.1,
     rootMargin: "0px 0px -50px 0px"
@@ -75,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollObserver.observe(el);
   });
 
-  // 3. 3D Tilt Effect on Glass Cards
+  // 3D Tilt Effect on Glass Cards
   const cards = document.querySelectorAll('.glass-card');
   
   cards.forEach(card => {

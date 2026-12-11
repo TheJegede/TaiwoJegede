@@ -16,6 +16,7 @@
     
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/case-studies.css">
 </head>
 <body>
 
@@ -24,6 +25,7 @@
         <div class="container nav-content">
             <a href="#" class="logo">Taiwo.Jegede</a>
             <ul class="nav-links">
+                <li><a href="#case-studies">Case Studies</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#experience">Experience</a></li>
@@ -42,7 +44,6 @@
                 <p class="hero-kicker">Taiwo Jegede</p>
                 <h1 class="hero-title">AI systems for education and agriculture.</h1>
                 <p class="hero-subtitle">I’m an AI Systems Developer at the University System of New Hampshire, where I built an outreach system that produces <strong>1,000+ personalized enrollment emails each week</strong> for staff review.</p>
-                <div class="typing-container" id="typing-text"></div>
 
                 <div class="hero-actions">
                     <a href="#case-studies" class="btn"><i class="ph ph-squares-four"></i> Read Case Studies</a>
@@ -71,6 +72,139 @@
                 </div>
             </div>
         </div>
+    </section>
+
+    <section id="case-studies" class="container" aria-labelledby="case-studies-title">
+        <h2 id="case-studies-title">Selected Case Studies</h2>
+        <p class="motion-section-intro">Play a workflow or choose a step to see how each system works.</p>
+
+        <article id="case-usnh" class="case-study" aria-labelledby="case-usnh-title" tabindex="-1">
+            <header>
+                <span class="motion-anchor-glow" aria-hidden="true"></span>
+                <h3 id="case-usnh-title">USNH enrollment outreach</h3>
+                <a href="#experience" class="case-study-link">View professional experience</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>The university needed to replace an enrollment outreach vendor while keeping prospect data on infrastructure it controlled.</dd></div>
+                <div><dt>What I built</dt><dd>I built and deployed a Python application that reads from Slate CRM, retrieves context with pgvector, drafts messages with LiteLLM, and sends approved emails through Microsoft Graph. Staff approve every draft in Streamlit.</dd></div>
+                <div><dt>Result</dt><dd>The system went into production in under a month, produces <strong>1,000+ personalized emails a week</strong>, and eliminated <strong>$580,000 in vendor renewal costs</strong>.</dd></div>
+            </dl>
+            <figure class="motion-preview motion-preview--usnh">
+                <figcaption class="motion-panel-title">
+                    <span>Enrollment outreach</span>
+                    <span class="motion-sample">Sample</span>
+                </figcaption>
+                <div class="motion-stage">
+                    <div id="usnh-frame-0" class="motion-frame">
+                        <p class="motion-frame-title">Enrollment record</p>
+                        <dl class="motion-record"><div><dt>Prospect</dt><dd>Morgan Lee · Example record</dd></div><div><dt>Interest</dt><dd>Computer science</dd></div><div><dt>Next step</dt><dd>Fall application</dd></div></dl>
+                    </div>
+                    <div id="usnh-frame-1" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Outreach draft</p>
+                        <p class="motion-document"><strong>Subject · Your next application step</strong>Hi Morgan, I noticed you’re exploring computer science. Here’s where you can find the fall application checklist and connect with an advisor.</p>
+                    </div>
+                    <div id="usnh-frame-2" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Approved by staff</p>
+                        <p class="motion-document"><strong>Subject · Your next application step</strong>Hi Morgan, here’s the fall application checklist and a link to connect with an advisor.</p><p class="motion-confirmation"><i class="ph ph-check-circle" aria-hidden="true"></i> Ready for approved sending</p>
+                    </div>
+                </div>
+                <div class="motion-controls" hidden>
+                    <button class="motion-play" type="button" aria-label="Play workflow for Enrollment outreach"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
+                    <div class="motion-steps" role="group" aria-label="Workflow steps">
+                        <button type="button" data-step="0" aria-controls="usnh-frame-0" aria-pressed="true">Record</button>
+                        <button type="button" data-step="1" aria-controls="usnh-frame-1" aria-pressed="false">Draft</button>
+                        <button type="button" data-step="2" aria-controls="usnh-frame-2" aria-pressed="false">Staff approval</button>
+                    </div>
+                </div>
+                <span class="motion-status" role="status"></span>
+            </figure>
+        </article>
+
+        <article id="case-goalwright" class="case-study" aria-labelledby="case-goalwright-title" tabindex="-1">
+            <header>
+                <span class="motion-anchor-glow" aria-hidden="true"></span>
+                <h3 id="case-goalwright-title">Goalwright</h3>
+                <a href="https://goalwright.com/" class="case-study-link">Visit the Goalwright pilot</a>
+                <a href="https://github.com/TheJegede/Goalwright" class="case-study-link">View Goalwright on GitHub</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>Special-education teams need to turn teacher input into Individualized Education Programs (IEPs) they can verify and edit.</dd></div>
+                <div><dt>What I built</dt><dd>I built a drafting workflow grounded in federal and state guidance, with deterministic validation, local redaction before cloud generation, and an audit trail.</dd></div>
+                <div><dt>Result</dt><dd>The pilot gives teams a draft with review findings and an editable Word export. A professional reviews the draft as part of the workflow.</dd></div>
+            </dl>
+            <figure class="motion-preview motion-preview--goalwright">
+                <figcaption class="motion-panel-title">
+                    <span>IEP drafting pilot</span>
+                    <span class="motion-sample">Sample</span>
+                </figcaption>
+                <div class="motion-stage">
+                    <div id="goalwright-frame-0" class="motion-frame">
+                        <p class="motion-frame-title">Sample IEP goal</p>
+                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea.</p><span>Fictional example</span></div>
+                    </div>
+                    <div id="goalwright-frame-1" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Review finding</p>
+                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea.</p><mark>Add a measurable mastery criterion.</mark></div>
+                    </div>
+                    <div id="goalwright-frame-2" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Editable Word export</p>
+                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea in 4 of 5 trials.</p><span>Example IEP draft · Editable .docx</span></div>
+                    </div>
+                </div>
+                <div class="motion-controls" hidden>
+                    <button class="motion-play" type="button" aria-label="Play workflow for IEP drafting pilot"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
+                    <div class="motion-steps" role="group" aria-label="Workflow steps">
+                        <button type="button" data-step="0" aria-controls="goalwright-frame-0" aria-pressed="true">Draft</button>
+                        <button type="button" data-step="1" aria-controls="goalwright-frame-1" aria-pressed="false">Validate</button>
+                        <button type="button" data-step="2" aria-controls="goalwright-frame-2" aria-pressed="false">Word export</button>
+                    </div>
+                </div>
+                <span class="motion-status" role="status"></span>
+            </figure>
+        </article>
+
+        <article id="case-agroadvisor" class="case-study" aria-labelledby="case-agroadvisor-title" tabindex="-1">
+            <header>
+                <span class="motion-anchor-glow" aria-hidden="true"></span>
+                <h3 id="case-agroadvisor-title">AgroAdvisor AR</h3>
+                <a href="https://agroadvisor-eta.vercel.app/" class="case-study-link">Try the AgroAdvisor AR demo</a>
+                <a href="https://github.com/TheJegede/AgroAdvisorAR" class="case-study-link">View AgroAdvisor AR on GitHub</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>Arkansas producers need agricultural guidance that accounts for their county’s soil and weather and is accessible in English or Spanish.</dd></div>
+                <div><dt>What I built</dt><dd>I built a bilingual retrieval system that combines University of Arkansas Extension publications with county-level soil profiles and NOAA forecasts.</dd></div>
+                <div><dt>Result</dt><dd>Rice, soybean, and poultry producers can ask questions in either language and follow citations back to the Extension material behind the guidance.</dd></div>
+            </dl>
+            <figure class="motion-preview motion-preview--agroadvisor">
+                <figcaption class="motion-panel-title">
+                    <span>Arkansas field guidance</span>
+                    <span class="motion-sample">Sample</span>
+                </figcaption>
+                <div class="motion-stage">
+                    <div id="agroadvisor-frame-0" class="motion-frame">
+                        <p class="motion-frame-title">Arkansas County, AR</p>
+                        <p class="motion-question">Where is rice grown in Arkansas?</p><dl class="motion-record"><div><dt>Location</dt><dd>County context</dd></div><div><dt>Crop</dt><dd>Rice</dd></div></dl>
+                    </div>
+                    <div id="agroadvisor-frame-1" class="motion-frame" hidden>
+                        <p class="motion-frame-title">English / Español</p>
+                        <div class="motion-translation"><p><strong lang="en">EN</strong> Rice is grown primarily in eastern Arkansas.</p><p lang="es"><strong>ES</strong> El arroz se cultiva principalmente en el este de Arkansas.</p></div>
+                    </div>
+                    <div id="agroadvisor-frame-2" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Source behind the answer</p>
+                        <div class="motion-source"><i class="ph ph-book-open-text" aria-hidden="true"></i><div><strong>Rice Production in Arkansas</strong><blockquote>“<mark>primarily in the eastern half of the state</mark>”</blockquote><a href="https://www.uaex.uada.edu/farm-ranch/crops-commercial-horticulture/rice/">Open the Arkansas Extension source</a></div></div>
+                    </div>
+                </div>
+                <div class="motion-controls" hidden>
+                    <button class="motion-play" type="button" aria-label="Play workflow for Arkansas field guidance"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
+                    <div class="motion-steps" role="group" aria-label="Workflow steps">
+                        <button type="button" data-step="0" aria-controls="agroadvisor-frame-0" aria-pressed="true">County &amp; question</button>
+                        <button type="button" data-step="1" aria-controls="agroadvisor-frame-1" aria-pressed="false">Bilingual answer</button>
+                        <button type="button" data-step="2" aria-controls="agroadvisor-frame-2" aria-pressed="false">Extension source</button>
+                    </div>
+                </div>
+                <span class="motion-status" role="status"></span>
+            </figure>
+        </article>
     </section>
 
     <!-- About Section -->
@@ -255,48 +389,6 @@
             </div>
 
         </div>
-    </section>
-
-    <section id="case-studies" class="container" aria-labelledby="case-studies-title">
-        <h2 id="case-studies-title">Selected Case Studies</h2>
-
-        <article id="case-usnh" class="case-study" aria-labelledby="case-usnh-title" tabindex="-1">
-            <header>
-                <h3 id="case-usnh-title">USNH enrollment outreach</h3>
-                <a href="#experience" class="case-study-link">View professional experience</a>
-            </header>
-            <dl class="case-study-details">
-                <div><dt>Problem</dt><dd>The university needed to replace an enrollment outreach vendor while keeping prospect data on infrastructure it controlled.</dd></div>
-                <div><dt>What I built</dt><dd>I built and deployed a Python application that reads from Slate CRM, retrieves context with pgvector, drafts messages with LiteLLM, and sends approved emails through Microsoft Graph. Staff approve every draft in Streamlit.</dd></div>
-                <div><dt>Result</dt><dd>The system went into production in under a month, produces <strong>1,000+ personalized emails a week</strong>, and eliminated <strong>$580,000 in vendor renewal costs</strong>.</dd></div>
-            </dl>
-        </article>
-
-        <article id="case-goalwright" class="case-study" aria-labelledby="case-goalwright-title" tabindex="-1">
-            <header>
-                <h3 id="case-goalwright-title">Goalwright</h3>
-                <a href="https://goalwright.com/" class="case-study-link">Visit the Goalwright pilot</a>
-                <a href="https://github.com/TheJegede/Goalwright" class="case-study-link">View Goalwright on GitHub</a>
-            </header>
-            <dl class="case-study-details">
-                <div><dt>Problem</dt><dd>Special-education teams need to turn teacher input into Individualized Education Programs (IEPs) they can verify and edit.</dd></div>
-                <div><dt>What I built</dt><dd>I built a drafting workflow grounded in federal and state guidance, with deterministic validation, local redaction before cloud generation, and an audit trail.</dd></div>
-                <div><dt>Result</dt><dd>The pilot gives teams a draft with review findings and an editable Word export. A professional reviews the draft as part of the workflow.</dd></div>
-            </dl>
-        </article>
-
-        <article id="case-agroadvisor" class="case-study" aria-labelledby="case-agroadvisor-title" tabindex="-1">
-            <header>
-                <h3 id="case-agroadvisor-title">AgroAdvisor AR</h3>
-                <a href="https://agroadvisor-eta.vercel.app/" class="case-study-link">Try the AgroAdvisor AR demo</a>
-                <a href="https://github.com/TheJegede/AgroAdvisorAR" class="case-study-link">View AgroAdvisor AR on GitHub</a>
-            </header>
-            <dl class="case-study-details">
-                <div><dt>Problem</dt><dd>Arkansas producers need agricultural guidance that accounts for their county’s soil and weather and is accessible in English or Spanish.</dd></div>
-                <div><dt>What I built</dt><dd>I built a bilingual retrieval system that combines University of Arkansas Extension publications with county-level soil profiles and NOAA forecasts.</dd></div>
-                <div><dt>Result</dt><dd>Rice, soybean, and poultry producers can ask questions in either language and follow citations back to the Extension material behind the guidance.</dd></div>
-            </dl>
-        </article>
     </section>
 
     <!-- Featured Projects -->
@@ -565,7 +657,7 @@
     <!-- AI Portfolio Assistant -->
     <div id="chat-widget" aria-label="Portfolio Assistant">
 
-      <button id="chat-bubble" aria-expanded="false" aria-controls="chat-panel" title="Chat with Taiwo's AI Assistant">
+      <button id="chat-bubble" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Taiwo's AI Assistant">
         <i class="ph ph-chat-circle-dots" id="chat-icon-open"></i>
         <i class="ph ph-x" id="chat-icon-close" style="display:none"></i>
         <span class="chat-badge" id="chat-badge" aria-label="1 new">1</span>
@@ -616,6 +708,7 @@
       </div>
     </div>
 
+    <script src="assets/js/case-studies.js"></script>
     <script src="assets/js/chatbot.js"></script>
 </body>
 </html>

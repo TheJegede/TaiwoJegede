@@ -1,5 +1,4 @@
 // Portfolio AI Assistant — chat widget
-// After deploying the Cloudflare Worker, replace the placeholder URL below.
 const WORKER_URL = 'https://portfolio-chatbot.taiwo-jegede.workers.dev';
 
 const WELCOME_MSG =
@@ -80,7 +79,20 @@ function addBotMsg(text, caseStudyIds) {
     const link = document.createElement('a');
     link.href = `#${encodeURIComponent(study.id)}`;
     link.textContent = `${study.querySelector('h3').textContent} case study`;
-    link.addEventListener('click', closeChat);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      closeChat();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      study.focus({ preventScroll: true });
+      study.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      study.querySelector('.motion-anchor-glow')?.animate(
+        [{ opacity: .16 }, { opacity: 0 }],
+        { duration: 240, easing: 'cubic-bezier(.16, 1, .3, 1)' },
+      );
+    });
 
     const item = document.createElement('li');
     item.appendChild(link);
