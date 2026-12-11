@@ -11,6 +11,11 @@ AI Engineer and Senior Data Analyst with a Master’s in Artificial Intelligence
 
 ## EXPERIENCE
 
+**AI Systems Developer** | University System of New Hampshire | June 2026 - Present | Remote
+* Built and deployed a Python application on the university’s self-hosted LLM platform that produces **1,000+ personalized enrollment emails per week** using LiteLLM, pgvector, Slate CRM, and Microsoft Graph.
+* Shipped from prototype to production in under one month and eliminated **$580,000 in vendor renewal costs**.
+* Kept prospect data on university-controlled infrastructure and built a Streamlit review interface that requires staff approval of every AI draft before sending.
+
 **AI Engineer & Senior Data Analyst** | East Tennessee State University | January 2024 - December 2025
 * **AI Product Development:** Architected and launched a Generative AI negotiation simulation leveraging **AWS Bedrock** and **AWS Lambda** to deliver automated, real-time role-play scenarios for students.
 * **User Engagement & ROI Optimization:** Boosted campaign ROI by **23%** by conducting cohort and funnel analysis on unstructured behavioral data to train predictive models and resolve key drop-off points.

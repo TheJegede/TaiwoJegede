@@ -2,15 +2,19 @@
 
 ## "Tell me about yourself."
 
-Taiwo Jegede is an AI Engineer and Senior Data Analyst with a Master's in Computer Science (AI & Machine Learning) from East Tennessee State University and 4+ years of professional experience. He bridges the gap between data analysis and AI engineering — comfortable both extracting insights from messy datasets and building production AI systems that automate decisions at scale. His most recent role was at ETSU where he built a GenAI negotiation simulation on AWS Bedrock and led a serverless NLP pipeline using AWS Comprehend. Before that, he spent two years at Doctall Telemedicine re-architecting clinical data pipelines that drove $3M in revenue growth and scaled provider capacity by 200%. He holds three AWS certifications including the Machine Learning Engineer Associate, and his live projects include a deployed Customer Churn Prediction app and an AI Negotiation Agent.
+Taiwo Jegede is an AI Systems Developer at the University System of New Hampshire (USNH), where he has worked remotely since June 2026. He has a Master's in Computer Science focused on AI and Machine Learning from East Tennessee State University and more than four years of professional experience. At ETSU, he built a generative AI negotiation simulation on AWS Bedrock and led the deployment of a serverless NLP pipeline. At Doctall Telemedicine, he redesigned clinical data pipelines that supported a $3M increase in sales and a 200% increase in provider capacity. He holds three AWS certifications, including Machine Learning Engineer Associate.
+
+## “What does Taiwo do at USNH?”
+
+Taiwo built the generative AI enrollment outreach system in his current role as AI Systems Developer at the University System of New Hampshire (USNH). The USNH system produces 1,000+ personalized enrollment emails per week. It went from prototype to production in under one month and eliminated $580,000 in vendor renewal costs. Prospect data stays on USNH-controlled infrastructure, and staff approve every AI draft in Streamlit before sending.
 
 ## "What makes you different from other data analysts?"
 
 Most data analysts stop at the insight. Taiwo goes further — he builds the system that acts on the insight. At Doctall, he didn't just identify the latency problem in clinical data retrieval; he re-architected the ETL pipeline to fix it (50% reduction). At ETSU, he didn't just analyze student engagement data; he built a GenAI simulation system that changed how students experienced the curriculum. The combination of deep statistical analysis skills and the ability to deploy production AI systems is what differentiates him.
 
-## "Why are you leaving your current role?"
+## "When did your ETSU role end?"
 
-Taiwo's position at East Tennessee State University was a graduate research assistantship tied to his MSc program, which he completed in December 2025. It was a fixed-term position from the start, not a voluntary departure. He is now actively looking for his first post-graduation full-time role.
+Taiwo completed his fixed-term graduate research assistantship at East Tennessee State University in December 2025, when he finished his MSc program.
 
 ## "Do you have production AWS experience?"
 
@@ -23,7 +27,7 @@ Professionally, it's the clinical data pipeline re-architecture at Doctall Telem
 ## "What industries have you worked in?"
 
 - Healthcare / Telemedicine (Doctall — clinical data, HIPAA compliance, provider capacity)
-- Higher Education / EdTech (ETSU — student engagement analytics, GenAI tools, retention dashboards)
+- Higher Education / EdTech (USNH — AI enrollment outreach. ETSU — student engagement analytics, GenAI tools, retention dashboards)
 - E-Commerce (Power BI dashboard, $12.64M sales tracking)
 - Telecom (Customer Churn Prediction — deployed at whychurn.streamlit.app)
 
@@ -45,7 +49,7 @@ Yes. Taiwo is authorized to work in the US on OPT, with his STEM OPT application
 
 ## "What's your experience with LLMs / GenAI?"
 
-Taiwo has hands-on production experience with AWS Bedrock (Claude and other foundation models) for building GenAI applications. He built a negotiation simulation that used Bedrock to power real-time AI role-play scenarios. He's also familiar with Hugging Face Transformers, BERT fine-tuning for NLP tasks, and prompt engineering for task-specific LLM applications. His current portfolio includes this AI assistant — a RAG system built with Gemini embeddings, Groq for generation, and a Cloudflare Worker as the serverless backend.
+Taiwo has hands-on production experience with AWS Bedrock (Claude and other foundation models) for building GenAI applications. He built a negotiation simulation that used Bedrock to power real-time AI role-play scenarios. He's also familiar with Hugging Face Transformers, BERT fine-tuning for NLP tasks, and prompt engineering for task-specific LLM applications. His portfolio assistant uses Gemini for embeddings and answer generation, with a Cloudflare Worker for retrieval.
 
 ## "What's your experience with data visualization / BI?"
 

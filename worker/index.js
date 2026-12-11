@@ -2,32 +2,33 @@
  * Cloudflare Worker — Portfolio RAG Chatbot
  *
  * Pipeline per request:
- *   1. Embed user question via Gemini text-embedding-004 (task: RETRIEVAL_QUERY)
+ *   1. Embed user question via Gemini Embedding 001 (task: RETRIEVAL_QUERY)
  *   2. Cosine similarity against pre-computed document embeddings (bundled JSON)
  *   3. Retrieve top-4 chunks
- *   4. Generate answer via Groq llama-3.3-70b-versatile
+ *   4. Generate answer via Gemini 3.5 Flash-Lite
  *
  * Secrets (set via `wrangler secret put`):
  *   GEMINI_API_KEY
- *   GROQ_API_KEY
  */
 
 import CHUNKS from './embeddings.json';
 
 const GEMINI_EMBED_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent';
-const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL    = 'llama-3.3-70b-versatile';
+const GEMINI_GENERATE_URL =
+  'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 const TOP_K         = 4;
 const MAX_QUESTION  = 500;
 
-const SYSTEM_PROMPT = `You are the AI portfolio assistant for Taiwo Jegede, an AI Engineer and Senior Data Analyst with a Master's in Computer Science (AI & Machine Learning) from East Tennessee State University.
+const SYSTEM_PROMPT = `You are the AI portfolio assistant for Taiwo Jegede, who has a Master's in Computer Science (AI & Machine Learning) from East Tennessee State University.
 
 Your role: Help recruiters and hiring managers understand Taiwo's background, skills, projects, and availability. Answer on his behalf using only the provided context.
 
 Guidelines:
 - Refer to Taiwo in third person ("Taiwo has...", "His experience includes...")
 - Be specific — cite actual metrics when the context contains them (e.g. 23% ROI, $3M impact, 50% latency reduction, 0.808 recall)
+- Describe responsibilities and accomplishments only when a passage ties them to the named role, organization, or project.
+- When asked to identify Taiwo's current role, give his title, employer, and start date when available.
 - Keep answers to 2–4 sentences unless genuine detail is needed
 - If the context does not contain enough information to answer, say: "I don't have that specific detail — you can reach Taiwo directly at jegedetaiwo95@gmail.com"
 - Never invent facts, salary figures, visa status, or dates not present in the context
@@ -136,7 +137,7 @@ export default {
       const context   = topChunks.map(c => c.text).join('\n\n---\n\n');
 
       // 3. Generate answer
-      const answer = await generate(safeQuestion, context, env.GROQ_API_KEY);
+      const answer = await generate(safeQuestion, context, env.GEMINI_API_KEY);
 
       // 4. Validate output for jailbreak artifacts
       if (validateOutput(answer)) {
@@ -153,13 +154,13 @@ export default {
 };
 
 // ---------------------------------------------------------------------------
-// 1. Embedding — Gemini text-embedding-004
+// 1. Embedding — Gemini Embedding 001
 // ---------------------------------------------------------------------------
 
 async function embedQuery(text, apiKey) {
-  const res = await fetch(`${GEMINI_EMBED_URL}?key=${apiKey}`, {
+  const res = await fetch(GEMINI_EMBED_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       model: 'models/gemini-embedding-001',
       content: { parts: [{ text }] },
@@ -168,8 +169,7 @@ async function embedQuery(text, apiKey) {
   });
 
   if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Gemini embed failed: ${res.status} ${err}`);
+    throw new Error(`Gemini embed failed: ${res.status}`);
   }
 
   const data = await res.json();
@@ -199,36 +199,45 @@ function retrieve(queryVec, chunks, topK) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Generation — Groq (OpenAI-compatible endpoint)
+// 3. Generation — Gemini 3.5 Flash-Lite
 // ---------------------------------------------------------------------------
 
 async function generate(question, context, apiKey) {
   const userMessage = `<context>\n${context}\n</context>\n\n<user_input>\n${question}\n</user_input>\n\nAnswer based only on the context above. 2–4 sentences, concise and professional.`;
 
-  const res = await fetch(GROQ_CHAT_URL, {
+  const res = await fetch(GEMINI_GENERATE_URL, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`,
-    },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
-      model: GROQ_MODEL,
-      max_tokens: 400,
-      temperature: 0.3,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user',   content: userMessage },
-      ],
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: [{ role: 'user', parts: [{ text: userMessage }] }],
+      generationConfig: {
+        maxOutputTokens: 400,
+        temperature: 0.3,
+        thinkingConfig: { thinkingLevel: 'MINIMAL' },
+      },
     }),
   });
 
   if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Groq generate failed: ${res.status} ${err}`);
+    throw new Error(`Gemini generate failed: ${res.status}`);
   }
 
-  const data = await res.json();
-  return data.choices[0].message.content.trim();
+  const { candidates, promptFeedback } = await res.json();
+  const candidate = candidates?.[0];
+  if (promptFeedback?.blockReason || candidate?.finishReason === 'SAFETY') {
+    return SAFE_FALLBACK;
+  }
+
+  const answer = candidate?.content?.parts
+    ?.filter(part => !part.thought && typeof part.text === 'string')
+    .map(part => part.text)
+    .join('')
+    .trim();
+  if (!answer || candidate.finishReason !== 'STOP') {
+    throw new Error(`Gemini did not return a complete answer (${candidate?.finishReason ?? 'no candidate'})`);
+  }
+  return answer;
 }
 
 // ---------------------------------------------------------------------------

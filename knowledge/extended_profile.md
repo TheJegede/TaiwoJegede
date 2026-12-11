@@ -2,7 +2,7 @@
 
 ## Availability & Work Preferences
 
-**Availability:** Available immediately, pending finalization of OPT processing. Actively in the interview process for AI Solutions Architect and Senior Data Analyst roles.
+**Current role:** Taiwo is an AI Systems Developer at the University System of New Hampshire. He has worked remotely in this role since June 2026.
 
 **Work model preference:** Highly flexible — open to on-site, hybrid, or fully remote roles. Has previously accepted a five-days-a-week on-site position and is willing to relocate anywhere in the US for the right opportunity.
 
@@ -26,9 +26,9 @@ Taiwo started his career as a Data Analyst at Doctall Telemedicine, where he dis
 
 His Master's program at East Tennessee State University gave him the academic foundation (4.0 GPA), and his graduate assistantship gave him the applied experience — building a real GenAI negotiation simulation on AWS Bedrock used by actual students. The through-line from analyst to AI engineer is the same goal: translate messy, real-world data into systems that create measurable business value.
 
-## Why Leaving ETSU
+## Graduate Assistantship at ETSU
 
-The role at East Tennessee State University was a graduate assistantship tied to his MSc program, which he completed in December 2025. It was always a fixed-term position. Taiwo is now actively seeking his next full-time role where he can apply his combined AI engineering and data analytics expertise in a production environment with real users and real stakes.
+The fixed-term graduate assistantship at East Tennessee State University was tied to Taiwo's MSc program. He completed the program and assistantship in December 2025.
 
 ## Current Projects
 
@@ -38,7 +38,7 @@ The role at East Tennessee State University was a graduate assistantship tied to
 
 ## Industry Experience
 
-- **Higher Education / EdTech:** ETSU — GenAI student tools, retention analytics, feedback summarization
+- **Higher Education / EdTech:** USNH — generative AI for enrollment outreach. ETSU — GenAI student tools, retention analytics, and feedback summarization.
 - **Healthcare / Telemedicine:** Doctall — clinical data pipelines, HIPAA compliance, provider capacity scaling
 - **E-Commerce:** Power BI dashboard tracking $12.64M in sales across 178K orders
 - **Telecom:** Customer churn prediction (live at whychurn.streamlit.app)
