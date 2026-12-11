@@ -20,6 +20,12 @@ const GEMINI_GENERATE_URL =
 const TOP_K         = 4;
 const MAX_QUESTION  = 500;
 
+const CASE_STUDIES = [
+  { id: 'case-usnh', topic: /\b(?:USNH|University System of New Hampshire|enrollment outreach)\b/i },
+  { id: 'case-goalwright', topic: /\b(?:Goalwright|IEPs?|Individualized Education Programs?)\b/i },
+  { id: 'case-agroadvisor', topic: /\bAgro\s*Advisor(?:\s+AR)?\b/i },
+];
+
 const SYSTEM_PROMPT = `You are the AI portfolio assistant for Taiwo Jegede, who has a Master's in Computer Science (AI & Machine Learning) from East Tennessee State University.
 
 Your role: Help recruiters and hiring managers understand Taiwo's background, skills, projects, and availability. Answer on his behalf using only the provided context.
@@ -145,7 +151,11 @@ export default {
         return corsResponse(200, JSON.stringify({ answer: SAFE_FALLBACK }), origin);
       }
 
-      return corsResponse(200, JSON.stringify({ answer }), origin);
+      const caseStudyIds = answer === SAFE_FALLBACK ? [] : CASE_STUDIES
+        .filter(({ topic }) => topic.test(context) && (topic.test(safeQuestion) || topic.test(answer)))
+        .map(({ id }) => id);
+
+      return corsResponse(200, JSON.stringify({ answer, caseStudyIds }), origin);
     } catch (err) {
       console.error('RAG pipeline error:', err);
       return corsResponse(500, JSON.stringify({ error: 'Something went wrong. Please try again.' }), origin);

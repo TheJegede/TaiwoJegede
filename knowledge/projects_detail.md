@@ -1,5 +1,11 @@
 # Taiwo Jegede — Project Deep Dives
 
+**USNH enrollment outreach case study.** As AI Systems Developer at the University System of New Hampshire (USNH), Taiwo built and deployed a Python application to replace an enrollment outreach vendor. It reads from Slate CRM, uses pgvector and LiteLLM to prepare personalized messages, and sends approved emails through Microsoft Graph. Staff approve every draft in Streamlit, and prospect data stays on university-controlled infrastructure. The system went into production in under a month, produces 1,000+ personalized emails per week, and eliminated $580,000 in vendor renewal costs.
+
+**Goalwright case study.** Taiwo built Goalwright to help special-education teams turn teacher input into reviewable Individualized Education Program (IEP) drafts. The workflow retrieves federal and state guidance, runs deterministic validation, redacts identifying information locally before cloud generation, and keeps an audit trail. The pilot gives teams a draft with review findings and an editable Word export. A professional reviews the draft as part of the workflow.
+
+**AgroAdvisor AR case study.** Taiwo built AgroAdvisor AR to give Arkansas producers English- and Spanish-language agricultural guidance that accounts for local conditions. Its bilingual retrieval system combines University of Arkansas Extension publications with county-level soil profiles and NOAA forecasts. Rice, soybean, and poultry producers can ask questions in either language and follow citations back to the Extension material behind the guidance.
+
 ## AI Negotiation Agent & Advanced Negotiation System
 
 **The problem:** Supply chain negotiations are complex multi-party interactions where the outcome depends on strategy, information asymmetry, and timing. Taiwo built an AI agent that can simulate these negotiations in real time.

@@ -63,8 +63,35 @@ function addMsg(text, role) {
   return div;
 }
 
-const addBotMsg  = text => addMsg(text, 'bot');
 const addUserMsg = text => addMsg(text, 'user');
+
+function addBotMsg(text, caseStudyIds) {
+  const message = addMsg(text, 'bot');
+  if (!Array.isArray(caseStudyIds)) return;
+
+  const list = document.createElement('ul');
+  list.className = 'chat-case-studies';
+  list.setAttribute('aria-label', 'Related case studies');
+  for (const id of new Set(caseStudyIds)) {
+    if (typeof id !== 'string') continue;
+    const study = document.getElementById(id);
+    if (!study?.matches('#case-studies article.case-study')) continue;
+
+    const link = document.createElement('a');
+    link.href = `#${encodeURIComponent(study.id)}`;
+    link.textContent = `${study.querySelector('h3').textContent} case study`;
+    link.addEventListener('click', closeChat);
+
+    const item = document.createElement('li');
+    item.appendChild(link);
+    list.appendChild(item);
+  }
+
+  if (list.childElementCount) {
+    message.appendChild(list);
+    messages.scrollTop = messages.scrollHeight;
+  }
+}
 
 function showTyping() {
   const div = document.createElement('div');
@@ -134,7 +161,7 @@ async function send(question) {
     }
 
     const data = await res.json();
-    addBotMsg(data.answer || "No response received. Please try again.");
+    addBotMsg(data.answer || "No response received. Please try again.", data.caseStudyIds);
   } catch (err) {
     removeTyping();
     if (err.name === 'TimeoutError') {

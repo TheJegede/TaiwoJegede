@@ -40,12 +40,12 @@
         <div class="container hero-layout">
             <div class="hero-copy">
                 <p class="hero-kicker">Taiwo Jegede</p>
-                <h1 class="hero-title">AI systems for data-heavy decisions.</h1>
-                <p class="hero-subtitle">RAG, cloud deployment, NLP, and analytics products built with evidence, safety, and measurable outcomes.</p>
+                <h1 class="hero-title">AI systems for education and agriculture.</h1>
+                <p class="hero-subtitle">I’m an AI Systems Developer at the University System of New Hampshire, where I built an outreach system that produces <strong>1,000+ personalized enrollment emails each week</strong> for staff review.</p>
                 <div class="typing-container" id="typing-text"></div>
 
                 <div class="hero-actions">
-                    <a href="#projects" class="btn"><i class="ph ph-squares-four"></i> View Projects</a>
+                    <a href="#case-studies" class="btn"><i class="ph ph-squares-four"></i> Read Case Studies</a>
                     <a href="#contact" class="btn btn-secondary"><i class="ph ph-paper-plane-tilt"></i> Contact Me</a>
                 </div>
 
@@ -184,6 +184,7 @@
                         <li>Shipped from prototype to production in under one month and eliminated <strong>$580,000 in vendor renewal costs</strong>.</li>
                         <li>Kept prospect data on university-controlled infrastructure and built a Streamlit review interface so staff approve every AI draft before sending.</li>
                     </ul>
+                    <a href="#case-usnh" class="case-study-link">Read the USNH case study</a>
                 </div>
             </div>
             <div class="timeline-item timeline-right">
@@ -256,6 +257,48 @@
         </div>
     </section>
 
+    <section id="case-studies" class="container" aria-labelledby="case-studies-title">
+        <h2 id="case-studies-title">Selected Case Studies</h2>
+
+        <article id="case-usnh" class="case-study" aria-labelledby="case-usnh-title" tabindex="-1">
+            <header>
+                <h3 id="case-usnh-title">USNH enrollment outreach</h3>
+                <a href="#experience" class="case-study-link">View professional experience</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>The university needed to replace an enrollment outreach vendor while keeping prospect data on infrastructure it controlled.</dd></div>
+                <div><dt>What I built</dt><dd>I built and deployed a Python application that reads from Slate CRM, retrieves context with pgvector, drafts messages with LiteLLM, and sends approved emails through Microsoft Graph. Staff approve every draft in Streamlit.</dd></div>
+                <div><dt>Result</dt><dd>The system went into production in under a month, produces <strong>1,000+ personalized emails a week</strong>, and eliminated <strong>$580,000 in vendor renewal costs</strong>.</dd></div>
+            </dl>
+        </article>
+
+        <article id="case-goalwright" class="case-study" aria-labelledby="case-goalwright-title" tabindex="-1">
+            <header>
+                <h3 id="case-goalwright-title">Goalwright</h3>
+                <a href="https://goalwright.com/" class="case-study-link">Visit the Goalwright pilot</a>
+                <a href="https://github.com/TheJegede/Goalwright" class="case-study-link">View Goalwright on GitHub</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>Special-education teams need to turn teacher input into Individualized Education Programs (IEPs) they can verify and edit.</dd></div>
+                <div><dt>What I built</dt><dd>I built a drafting workflow grounded in federal and state guidance, with deterministic validation, local redaction before cloud generation, and an audit trail.</dd></div>
+                <div><dt>Result</dt><dd>The pilot gives teams a draft with review findings and an editable Word export. A professional reviews the draft as part of the workflow.</dd></div>
+            </dl>
+        </article>
+
+        <article id="case-agroadvisor" class="case-study" aria-labelledby="case-agroadvisor-title" tabindex="-1">
+            <header>
+                <h3 id="case-agroadvisor-title">AgroAdvisor AR</h3>
+                <a href="https://agroadvisor-eta.vercel.app/" class="case-study-link">Try the AgroAdvisor AR demo</a>
+                <a href="https://github.com/TheJegede/AgroAdvisorAR" class="case-study-link">View AgroAdvisor AR on GitHub</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>Arkansas producers need agricultural guidance that accounts for their county’s soil and weather and is accessible in English or Spanish.</dd></div>
+                <div><dt>What I built</dt><dd>I built a bilingual retrieval system that combines University of Arkansas Extension publications with county-level soil profiles and NOAA forecasts.</dd></div>
+                <div><dt>Result</dt><dd>Rice, soybean, and poultry producers can ask questions in either language and follow citations back to the Extension material behind the guidance.</dd></div>
+            </dl>
+        </article>
+    </section>
+
     <!-- Featured Projects -->
     <section id="projects" class="container animate-on-scroll">
         <h2>Featured Projects</h2>
@@ -271,6 +314,7 @@
                 </div>
                 <h3 class="project-title">AgroAdvisor AR</h3>
                 <p class="project-desc">Bilingual RAG agricultural advisory platform for Arkansas farmers, grounding rice, soybean, poultry, and spray-compliance guidance in Extension documents, live soil data, weather context, and citation safeguards.</p>
+                <a href="#case-agroadvisor" class="case-study-link">Read the AgroAdvisor AR case study</a>
                 <div class="project-tech">
                     <span>React 19</span> <span>FastAPI</span> <span>Pinecone</span> <span>Supabase</span> <span>Groq</span> <span>Gemini</span>
                 </div>
@@ -280,12 +324,13 @@
                 <div class="project-header">
                     <i class="ph-fill ph-seal-check project-icon"></i>
                     <div class="project-links">
-                        <a href="https://app.goalwright.com/" target="_blank" title="Live Pilot"><i class="ph ph-arrow-square-out"></i></a>
+                        <a href="https://goalwright.com/" target="_blank" title="Live Pilot"><i class="ph ph-arrow-square-out"></i></a>
                         <a href="https://github.com/TheJegede/Goalwright" target="_blank" title="GitHub Repository"><i class="ph ph-github-logo"></i></a>
                     </div>
                 </div>
                 <h3 class="project-title">Goalwright</h3>
                 <p class="project-desc">AI-assisted IEP documentation product with RAG-grounded drafting, deterministic federal and state validation, local PII redaction, audit logging, human review gates, and .docx export for special-education teams.</p>
+                <a href="#case-goalwright" class="case-study-link">Read the Goalwright case study</a>
                 <div class="project-tech">
                     <span>FastAPI</span> <span>React</span> <span>TypeScript</span> <span>Gemini</span> <span>SQLCipher</span> <span>sqlite-vec</span>
                 </div>
@@ -544,6 +589,9 @@
         <div id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
 
         <div id="chat-suggestions" aria-label="Suggested questions">
+          <button class="chip" data-q="What did Taiwo build for enrollment outreach at USNH?">USNH outreach</button>
+          <button class="chip" data-q="What did Taiwo build in Goalwright?">Goalwright</button>
+          <button class="chip" data-q="How does AgroAdvisor AR help Arkansas producers?">AgroAdvisor AR</button>
           <button class="chip" data-q="What AWS services has Taiwo worked with hands-on?">AWS experience</button>
           <button class="chip" data-q="What was Taiwo's biggest technical achievement?">Key achievement</button>
           <button class="chip" data-q="Is Taiwo available to start immediately?">Availability</button>
