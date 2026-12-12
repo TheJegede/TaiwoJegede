@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>About Taiwo Jegede</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/case-studies.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body class="ed">
+    <header class="ed-header">
+        <a class="ed-wordmark" href="index.html">Taiwo Jegede</a>
+        <nav aria-label="Sections">
+            <a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+        </nav>
+        <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sounds"><i class="ph ph-speaker-high" aria-hidden="true"></i></button>
+        <a class="ed-pill" href="index.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Desk</a>
+    </header>
+
+    <main>
+        <section class="intro ed-shell" aria-labelledby="intro-title">
+            <div class="intro-copy">
+                <h1 id="intro-title"><span class="w"><span style="--i:0">Hi,</span></span> <span class="w"><span style="--i:1">I'm</span></span> <span class="w"><span style="--i:2">Taiwo.</span></span></h1>
+                <p class="intro-stand">I build AI for teams that handle private data, and I've spent five years doing it in healthcare, universities, schools and farms.</p>
+                <dl class="intro-facts">
+                    <div><dt>Now</dt><dd>AI Systems Developer, University System of New Hampshire</dd></div>
+                    <div><dt>Building</dt><dd>Mentoraas, a transcript-to-prerequisites checker for international students</dd></div>
+                    <div><dt>Studied</dt><dd>MSc Computer Science, AI &amp; ML, 4.0 GPA</dd></div>
+                    <div><dt>Certified</dt><dd>Three AWS certifications, including Machine Learning Engineer</dd></div>
+                </dl>
+                <p class="intro-actions"><a class="ed-btn ed-btn--solid" href="media/Taiwo-Jegede_Resume.pdf" download><i class="ph ph-download-simple" aria-hidden="true"></i> Résumé</a><a class="ed-btn" href="#contact">Get in touch</a></p>
+            </div>
+            <figure class="intro-photo">
+                <img src="media/taiwo.jpg" width="520" height="780" alt="Taiwo Jegede">
+                <figcaption>Dallas, Texas. It's <time class="ed-clock">evening</time> here.</figcaption>
+            </figure>
+        </section>
+
+        <section class="story ed-shell" aria-labelledby="story-title">
+            <h2 id="story-title" class="ed-h2">Why I do this</h2>
+            <div class="story-body">
+                <p class="story-pull">I got into this because I could see a straight line from the code to someone's day.</p>
+                <p>A teacher gets an evening back. A farmer gets an answer in Spanish that cites the guide it came from. An admissions office stops paying for something it can run itself.</p>
+                <p>Most of what I build touches records people would rather keep private: clinical notes at Doctall, prospect records at the University System of New Hampshire, IEPs in Goalwright. So that's where I start. I strip out names before a model sees anything, keep data on infrastructure the client controls, and make sure a person approves what the model writes.</p>
+                <p>Away from work it's the movies, the gym, and a restaurant I haven't tried yet. Endgame is still my favourite Marvel film.</p>
+            </div>
+        </section>
+
+        <section id="work" class="work ed-shell" aria-labelledby="work-title">
+            <h2 id="work-title" class="ed-h2">Work</h2>
+            <div id="case-studies">
+            <article id="case-goalwright" class="case-study" aria-labelledby="case-goalwright-title" tabindex="-1">
+            <header>
+                <span class="motion-anchor-glow" aria-hidden="true"></span>
+                <h3 id="case-goalwright-title">Goalwright</h3>
+                <a href="https://goalwright.com/" class="case-study-link">Visit the Goalwright pilot</a>
+                <a href="https://github.com/TheJegede/Goalwright" class="case-study-link">View Goalwright on GitHub</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>Special-education teams need to turn teacher input into Individualized Education Programs (IEPs) they can verify and edit.</dd></div>
+                <div><dt>What I built</dt><dd>I built a drafting workflow grounded in federal and state guidance, with deterministic validation, local redaction before cloud generation, and an audit trail.</dd></div>
+                <div><dt>Result</dt><dd>The pilot gives teams a draft with review findings and an editable Word export. A professional reviews the draft as part of the workflow.</dd></div>
+            </dl>
+            <a class="case-shot" href="https://goalwright.com/" target="_blank" rel="noopener"><img src="media/goalwright.jpg" width="1600" height="828" alt="The Goalwright homepage" loading="lazy"></a>
+            <figure class="motion-preview motion-preview--goalwright">
+                <figcaption class="motion-panel-title">
+                    <span>IEP drafting pilot</span>
+                    <span class="motion-sample">Sample</span>
+                </figcaption>
+                <div class="motion-stage">
+                    <div id="goalwright-frame-0" class="motion-frame">
+                        <p class="motion-frame-title">Sample IEP goal</p>
+                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea.</p><span>Fictional example</span></div>
+                    </div>
+                    <div id="goalwright-frame-1" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Review finding</p>
+                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea.</p><mark>Add a measurable mastery criterion.</mark></div>
+                    </div>
+                    <div id="goalwright-frame-2" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Editable Word export</p>
+                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea in 4 of 5 trials.</p><span>Example IEP draft · Editable .docx</span></div>
+                    </div>
+                </div>
+                <div class="motion-controls" hidden>
+                    <button class="motion-play" type="button" aria-label="Play workflow for IEP drafting pilot"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
+                    <div class="motion-steps" role="group" aria-label="Workflow steps">
+                        <button type="button" data-step="0" aria-controls="goalwright-frame-0" aria-pressed="true">Draft</button>
+                        <button type="button" data-step="1" aria-controls="goalwright-frame-1" aria-pressed="false">Validate</button>
+                        <button type="button" data-step="2" aria-controls="goalwright-frame-2" aria-pressed="false">Word export</button>
+                    </div>
+                </div>
+                <span class="motion-status" role="status"></span>
+            </figure>
+        </article>
+
+            <article id="case-agroadvisor" class="case-study" aria-labelledby="case-agroadvisor-title" tabindex="-1">
+            <header>
+                <span class="motion-anchor-glow" aria-hidden="true"></span>
+                <h3 id="case-agroadvisor-title">AgroAdvisor AR</h3>
+                <a href="https://agroadvisor-eta.vercel.app/" class="case-study-link">Try the AgroAdvisor AR demo</a>
+                <a href="https://github.com/TheJegede/AgroAdvisorAR" class="case-study-link">View AgroAdvisor AR on GitHub</a>
+                <a href="#research" class="case-study-link">Read the paper behind it</a>
+            </header>
+            <dl class="case-study-details">
+                <div><dt>Problem</dt><dd>Arkansas producers need agricultural guidance that accounts for their county’s soil and weather and is accessible in English or Spanish.</dd></div>
+                <div><dt>What I built</dt><dd>I built a bilingual retrieval system that combines University of Arkansas Extension publications with county-level soil profiles and NOAA forecasts.</dd></div>
+                <div><dt>Result</dt><dd>Rice, soybean, and poultry producers can ask questions in either language and follow citations back to the Extension material behind the guidance.</dd></div>
+            </dl>
+            <a class="case-shot" href="https://agroadvisor-eta.vercel.app/" target="_blank" rel="noopener"><img src="media/agroadvisor.jpg" width="1600" height="828" alt="The AgroAdvisor AR homepage, in English or Spanish" loading="lazy"></a>
+            <figure class="motion-preview motion-preview--agroadvisor">
+                <figcaption class="motion-panel-title">
+                    <span>Arkansas field guidance</span>
+                    <span class="motion-sample">Sample</span>
+                </figcaption>
+                <div class="motion-stage">
+                    <div id="agroadvisor-frame-0" class="motion-frame">
+                        <p class="motion-frame-title">Arkansas County, AR</p>
+                        <p class="motion-question">Where is rice grown in Arkansas?</p><dl class="motion-record"><div><dt>Location</dt><dd>County context</dd></div><div><dt>Crop</dt><dd>Rice</dd></div></dl>
+                    </div>
+                    <div id="agroadvisor-frame-1" class="motion-frame" hidden>
+                        <p class="motion-frame-title">English / Español</p>
+                        <div class="motion-translation"><p><strong lang="en">EN</strong> Rice is grown primarily in eastern Arkansas.</p><p lang="es"><strong>ES</strong> El arroz se cultiva principalmente en el este de Arkansas.</p></div>
+                    </div>
+                    <div id="agroadvisor-frame-2" class="motion-frame" hidden>
+                        <p class="motion-frame-title">Source behind the answer</p>
+                        <div class="motion-source"><i class="ph ph-book-open-text" aria-hidden="true"></i><div><strong>Rice Production in Arkansas</strong><blockquote>“<mark>primarily in the eastern half of the state</mark>”</blockquote><a href="https://www.uaex.uada.edu/farm-ranch/crops-commercial-horticulture/rice/">Open the Arkansas Extension source</a></div></div>
+                    </div>
+                </div>
+                <div class="motion-controls" hidden>
+                    <button class="motion-play" type="button" aria-label="Play workflow for Arkansas field guidance"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
+                    <div class="motion-steps" role="group" aria-label="Workflow steps">
+                        <button type="button" data-step="0" aria-controls="agroadvisor-frame-0" aria-pressed="true">County &amp; question</button>
+                        <button type="button" data-step="1" aria-controls="agroadvisor-frame-1" aria-pressed="false">Bilingual answer</button>
+                        <button type="button" data-step="2" aria-controls="agroadvisor-frame-2" aria-pressed="false">Extension source</button>
+                    </div>
+                </div>
+                <span class="motion-status" role="status"></span>
+            </figure>
+        </article>
+            </div>
+
+            <h3 class="ed-h3">More projects</h3>
+            <div class="projects">
+                <article class="project">
+                    <a class="project-shot" href="https://studentretentionsystem.streamlit.app/" target="_blank" rel="noopener"><img src="media/retention.jpg" width="1600" height="828" alt="Student Retention AI System" loading="lazy"></a>
+                    <h4>Student Retention AI System</h4>
+                    <p>Flags students at risk six to eight weeks before a formal academic warning, from behavioural signals in 32,000 OULAD records. A calibrated XGBoost model reaches 0.844 AUC-ROC, and an advisor dashboard explains each flag with SHAP.</p>
+                    <p class="project-stack">Python · XGBoost · SHAP · Streamlit · scikit-learn</p>
+                    <p class="project-links"><a href="https://studentretentionsystem.streamlit.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/TheJegede/StudentRetentionSystem" target="_blank" rel="noopener">Source</a></p>
+                </article>
+                <article class="project">
+                    <a class="project-shot" href="https://enrollementdecline.streamlit.app/" target="_blank" rel="noopener"><img src="media/enrollment.jpg" width="1600" height="828" alt="Enrollment Decline AI System" loading="lazy"></a>
+                    <h4>Enrollment Decline AI System</h4>
+                    <p>Three modules for the 2025 higher-ed demographic cliff: SARIMA and Prophet forecasting, XGBoost lead and yield prediction with a bias audit, and a RAG admissions chatbot that refused every trick question in testing.</p>
+                    <p class="project-stack">Python · SARIMA · XGBoost · SHAP · ChromaDB · Groq</p>
+                    <p class="project-links"><a href="https://enrollementdecline.streamlit.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/TheJegede/EnrollementDecline" target="_blank" rel="noopener">Source</a></p>
+                </article>
+                <article class="project">
+                    <a class="project-shot" href="https://whychurn.streamlit.app/" target="_blank" rel="noopener"><img src="media/churn.jpg" width="1600" height="828" alt="Customer Churn Prediction" loading="lazy"></a>
+                    <h4>Customer Churn Prediction</h4>
+                    <p>Ranks telecom customers by how likely they are to leave (0.808 recall, 0.848 AUC-ROC) and explains each prediction in a Streamlit dashboard.</p>
+                    <p class="project-stack">XGBoost · Optuna · MLflow · Streamlit · Docker</p>
+                    <p class="project-links"><a href="https://whychurn.streamlit.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/TheJegede/Customer_ChurnPred" target="_blank" rel="noopener">Source</a></p>
+                </article>
+                <article class="project">
+                    <a class="project-shot" href="https://mental-health-application.streamlit.app/" target="_blank" rel="noopener"><img src="media/mentalhealth.jpg" width="1600" height="828" alt="Mental Health Early-Warning AI" loading="lazy"></a>
+                    <h4>Mental Health Early-Warning AI</h4>
+                    <p>A triage aid for campus counselling centres: a behavioural risk classifier, a distress detector explained with LIME, and a chatbot with a mandatory crisis override. An aid for advisors, not a diagnosis.</p>
+                    <p class="project-stack">XGBoost · DistilBERT · LIME · ChromaDB · Groq · Streamlit</p>
+                    <p class="project-links"><a href="https://mental-health-application.streamlit.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/TheJegede/Mental-Health-Application" target="_blank" rel="noopener">Source</a></p>
+                </article>
+            </div>
+
+            <h3 class="ed-h3">Earlier work</h3>
+            <ul class="earlier">
+                    <li><a href="https://github.com/TheJegede/TheAINegotiator" target="_blank" rel="noopener"><strong>AI Negotiation Agent</strong><span>A supply-chain negotiation agent built on strategy algorithms and live simulation.</span><em>Python · Streamlit · NLP</em></a></li>
+                    <li><a href="https://github.com/TheJegede/Negotiator" target="_blank" rel="noopener"><strong>Advanced Negotiation System</strong><span>The same idea moved to AWS Lambda and Amplify, with a FastAPI backend.</span><em>FastAPI · AWS Lambda · Amplify</em></a></li>
+                    <li><a href="https://github.com/TheJegede/NaturalLanguageProcessing" target="_blank" rel="noopener"><strong>NLP Suite</strong><span>VADER sentiment, named-entity tagging, spam detection and topic modelling.</span><em>TensorFlow · NLTK · Keras</em></a></li>
+                    <li><a href="https://github.com/TheJegede/Exploratory-Data-Analysis" target="_blank" rel="noopener"><strong>EDA Portfolio</strong><span>Exploratory analysis, including Titanic survival prediction and Power BI dashboards.</span><em>Pandas · Seaborn · Power BI</em></a></li>
+            </ul>
+
+            <article id="research" class="research">
+                <p class="research-meta">Peer-reviewed paper · First author · <em>Mathematical and Computational Applications</em>, 2026</p>
+                <h3>Evaluating Answer Quality and LLM-Based Assessment in a Zero-Marginal-Cost Retrieval-Augmented Generation Agricultural Advisory System</h3>
+                <p>How retrieval choices and LLM-based grading affect answer quality in AgroAdvisor AR.</p>
+                <a class="ed-btn" href="https://www.mdpi.com/2297-8747/31/5/174" target="_blank" rel="noopener">Read the paper <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </article>
+        </section>
+
+        <section id="experience" class="experience ed-shell" aria-labelledby="experience-title">
+            <h2 id="experience-title" class="ed-h2">Experience</h2>
+            <ol class="roles">
+                <li class="role">
+                    <p class="role-dates">Jun 2026 – now</p>
+                    <div class="role-body">
+                        <h3>AI Systems Developer</h3>
+                        <p class="role-org">University System of New Hampshire · remote</p>
+                        <ul>
+                            <li>Built and deployed a Python application that drafts <strong>1,000+ personalised enrollment emails a week</strong>, using LiteLLM, pgvector, Slate CRM and Microsoft Graph.</li>
+                            <li>Took it from prototype to production in under a month, replacing a vendor renewal worth <strong>$580,000</strong>.</li>
+                            <li>Kept prospect data on university-controlled infrastructure, with a Streamlit review screen so staff approve every draft before it is sent.</li>
+                        </ul>
+                        <p class="role-note">How the outreach system works</p>
+                        <figure class="motion-preview motion-preview--usnh">
+                                        <figcaption class="motion-panel-title">
+                                            <span>Enrollment outreach</span>
+                                            <span class="motion-sample">Sample</span>
+                                        </figcaption>
+                                        <div class="motion-stage">
+                                            <div id="usnh-frame-0" class="motion-frame">
+                                                <p class="motion-frame-title">Enrollment record</p>
+                                                <dl class="motion-record"><div><dt>Prospect</dt><dd>Morgan Lee · Example record</dd></div><div><dt>Interest</dt><dd>Computer science</dd></div><div><dt>Next step</dt><dd>Fall application</dd></div></dl>
+                                            </div>
+                                            <div id="usnh-frame-1" class="motion-frame" hidden>
+                                                <p class="motion-frame-title">Outreach draft</p>
+                                                <p class="motion-document"><strong>Subject · Your next application step</strong>Hi Morgan, I noticed you’re exploring computer science. Here’s where you can find the fall application checklist and connect with an advisor.</p>
+                                            </div>
+                                            <div id="usnh-frame-2" class="motion-frame" hidden>
+                                                <p class="motion-frame-title">Approved by staff</p>
+                                                <p class="motion-document"><strong>Subject · Your next application step</strong>Hi Morgan, here’s the fall application checklist and a link to connect with an advisor.</p><p class="motion-confirmation"><i class="ph ph-check-circle" aria-hidden="true"></i> Ready for approved sending</p>
+                                            </div>
+                                        </div>
+                                        <div class="motion-controls" hidden>
+                                            <button class="motion-play" type="button" aria-label="Play workflow for Enrollment outreach"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
+                                            <div class="motion-steps" role="group" aria-label="Workflow steps">
+                                                <button type="button" data-step="0" aria-controls="usnh-frame-0" aria-pressed="true">Record</button>
+                                                <button type="button" data-step="1" aria-controls="usnh-frame-1" aria-pressed="false">Draft</button>
+                                                <button type="button" data-step="2" aria-controls="usnh-frame-2" aria-pressed="false">Staff approval</button>
+                                            </div>
+                                        </div>
+                                        <span class="motion-status" role="status"></span>
+                                    </figure>
+                    </div>
+                </li>
+                <li class="role">
+                    <p class="role-dates">Jan 2024 – Dec 2025</p>
+                    <div class="role-body">
+                        <h3>AI Engineer & Senior Data Analyst</h3>
+                        <p class="role-org">East Tennessee State University</p>
+                        <ul>
+                            <li>Built a generative AI negotiation simulation on AWS Bedrock and Lambda that runs real-time role-play for students.</li>
+                            <li>Raised campaign ROI by <strong>23%</strong> through cohort and funnel analysis that found and fixed the main drop-off points.</li>
+                            <li>Led a team that shipped a serverless NLP system on AWS Comprehend and Lambda for live sentiment analysis and feedback summaries.</li>
+                            <li>Cut manual reporting hours by <strong>40%</strong> with automated Python and SQL ingestion pipelines.</li>
+                            <li>Built Power BI dashboards that supported an <strong>18%</strong> rise in retention.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="role">
+                    <p class="role-dates">Sep 2021 – Dec 2023</p>
+                    <div class="role-body">
+                        <h3>Data Analyst & Data Engineer</h3>
+                        <p class="role-org">Doctall Telemedicine</p>
+                        <ul>
+                            <li>Rebuilt clinical data pipelines, tripling provider capacity from 5 to 15 consults a day and adding <strong>$3M</strong> in sales.</li>
+                            <li>Built ETL pipelines and tuned SQL that halved clinical data retrieval time.</li>
+                            <li>Rebuilt the master data system into a single source of truth with full HIPAA compliance.</li>
+                            <li>Cut critical downtime by <strong>37%</strong> through root-cause analysis of payment and operations data.</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section id="credentials" class="credentials ed-shell" aria-labelledby="credentials-title">
+            <h2 id="credentials-title" class="ed-h2">Credentials</h2>
+            <div class="cred-grid">
+                <div class="education">
+                    <h3 class="ed-h3">Education</h3>
+                    <div class="degree"><h4>MSc, Computer Science (AI &amp; Machine Learning)</h4><p>East Tennessee State University · Dec 2025 · GPA 4.0/4.0</p></div>
+                    <div class="degree"><h4>BSc, Computer Science</h4><p>Tai Solarin University · 2016–2021 · GPA 4.53/5.0</p></div>
+                </div>
+                <div class="certs">
+                    <h3 class="ed-h3">Certifications</h3>
+                    <ul>
+                    <li><a href="https://www.credly.com/badges/4d0c2be7-5c6b-4326-961f-4e5a9273f486/public_url" target="_blank" rel="noopener"><img src="assets/Contents/aws-certified-machine-learning-engineer-associate.png" alt="" loading="lazy"><span><strong>AWS Certified Machine Learning Engineer – Associate</strong>AWS</span></a></li>
+                    <li><a href="https://www.credly.com/badges/0d432dd9-10d4-4895-93e8-7ad3e2ac75d0/public_url" target="_blank" rel="noopener"><img src="assets/Contents/aws-certified-ai-practitioner.png" alt="" loading="lazy"><span><strong>AWS Certified AI Practitioner</strong>AWS</span></a></li>
+                    <li><a href="https://www.credly.com/badges/4ae1a0a0-3418-48cb-9cbb-910f8471156e/public_url" target="_blank" rel="noopener"><img src="assets/Contents/aws-certified-cloud-practitioner.png" alt="" loading="lazy"><span><strong>AWS Certified Cloud Practitioner</strong>AWS</span></a></li>
+                    <li><a href="https://www.credly.com/badges/a3f9a2b1-c303-4247-b4b2-83dfd034baaa/public_url" target="_blank" rel="noopener"><img src="assets/Contents/Coursera.png" alt="" loading="lazy"><span><strong>Google Data Analytics Professional Certificate</strong>Coursera</span></a></li>
+                    <li><a href="https://www.credly.com/badges/33f6f541-b361-4608-a1b8-de7514a40eee/public_url" target="_blank" rel="noopener"><img src="assets/Contents/it-specialist-data-analytics.png" alt="" loading="lazy"><span><strong>IT Specialist – Data Analytics</strong>Certiport</span></a></li>
+                    <li><a href="https://www.credly.com/badges/901aaa48-792a-4848-a246-e126c79a60cc/public_url" target="_blank" rel="noopener"><img src="assets/Contents/aws-educate-machine-learning-foundations-training-b.png" alt="" loading="lazy"><span><strong>AWS Educate Machine Learning Foundations</strong>AWS</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <h3 class="ed-h3">Skills</h3>
+            <dl class="skills">
+                    <div><dt>Generative AI &amp; retrieval</dt><dd>LLMs, AI agents, LangChain, LiteLLM, model fallback, AWS Bedrock, Gemini, Pinecone, pgvector, sqlite-vec, hybrid BM25, HyDE, reranking</dd></div>
+                    <div><dt>Machine learning &amp; NLP</dt><dd>PyTorch, TensorFlow, Hugging Face, BERT, AWS Comprehend, XGBoost, RNN and LSTM, sentiment analysis, text classification, predictive modelling, A/B testing</dd></div>
+                    <div><dt>Data &amp; analysis</dt><dd>Advanced SQL, Python (Pandas, NumPy), R, Power BI (advanced DAX), Tableau, exploratory analysis, statistical modelling and regression, KPI frameworks</dd></div>
+                    <div><dt>Cloud &amp; data engineering</dt><dd>AWS (Bedrock, Lambda, API Gateway, DynamoDB, S3, Glue, Athena, RDS, Comprehend, Cognito, Amplify), Azure, GCP, ETL pipelines, serverless, master data management, data governance</dd></div>
+                    <div><dt>Software &amp; MLOps</dt><dd>FastAPI, Django, Flask, React, TypeScript, JavaScript, Streamlit, REST APIs, Docker, pytest, GitHub Actions, CI/CD, Git, Microsoft Graph, Slate CRM</dd></div>
+                    <div><dt>Security &amp; compliance</dt><dd>HIPAA, FERPA, PII redaction, role-based access control, two-factor authentication, hash-chained audit logs</dd></div>
+            </dl>
+        </section>
+
+        <section id="contact" class="contact ed-shell" aria-labelledby="contact-title">
+            <div class="contact-lead">
+                <h2 id="contact-title">Say hello.</h2>
+                <p>Hiring, building something with private data, or just want to talk shop? I read everything.</p>
+                <p class="contact-links">
+                    <a href="mailto:jegedetaiwo95@gmail.com">jegedetaiwo95@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/taiwo-jegede" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/TheJegede" target="_blank" rel="noopener">GitHub</a>
+                </p>
+            </div>
+            <form class="contact-form" action="https://formspree.io/f/xbdwllng" method="POST">
+                <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+                <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Message<textarea name="message" rows="5" required></textarea></label>
+                <button class="ed-btn ed-btn--solid" type="submit">Send message <i class="ph ph-paper-plane-right" aria-hidden="true"></i></button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="ed-footer ed-shell"><span>© 2026 Taiwo Jegede</span><a href="index.html">Back to the desk</a></footer>
+
+    <script src="sounds.js"></script>
+    <script src="assets/js/case-studies.js"></script>
+    <script src="about.js"></script>
+    <script src="assets/js/chatbot.js" defer></script>
+
+    <div id="chat-widget" aria-label="Portfolio Assistant">
+
+      <button id="chat-bubble" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Taiwo's AI Assistant">
+        <i class="ph ph-chat-circle-dots" id="chat-icon-open"></i>
+        <i class="ph ph-x" id="chat-icon-close" style="display:none"></i>
+        <span class="chat-badge" id="chat-badge" aria-label="1 new">1</span>
+      </button>
+
+      <div id="chat-panel" role="dialog" aria-label="Taiwo's AI Portfolio Assistant" hidden>
+
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <div class="chat-avatar">TJ</div>
+            <div>
+              <div class="chat-title">Taiwo's AI Assistant</div>
+              <div class="chat-subtitle">
+                <span class="chat-status-dot"></span>Powered by Gemini
+              </div>
+            </div>
+          </div>
+          <button id="chat-close-btn" aria-label="Close chat"><i class="ph ph-x"></i></button>
+        </div>
+
+        <div id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+        <div id="chat-suggestions" aria-label="Suggested questions">
+          <button class="chip" data-q="What did Taiwo build for enrollment outreach at USNH?">USNH outreach</button>
+          <button class="chip" data-q="What did Taiwo build in Goalwright?">Goalwright</button>
+          <button class="chip" data-q="How does AgroAdvisor AR help Arkansas producers?">AgroAdvisor AR</button>
+          <button class="chip" data-q="What AWS services has Taiwo worked with hands-on?">AWS experience</button>
+          <button class="chip" data-q="What was Taiwo's biggest technical achievement?">Key achievement</button>
+          <button class="chip" data-q="Is Taiwo available to start immediately?">Availability</button>
+          <button class="chip" data-q="What industries has Taiwo worked in?">Industries</button>
+        </div>
+
+        <form id="chat-form" autocomplete="off">
+          <div class="chat-input-row">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Ask about Taiwo's background…"
+              maxlength="500"
+              aria-label="Type your question"
+            />
+            <button type="submit" id="chat-send" aria-label="Send message">
+              <i class="ph ph-paper-plane-tilt"></i>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+</body>
+</html>

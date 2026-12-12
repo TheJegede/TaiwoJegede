@@ -1,661 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taiwo Jegede | Data Analyst & AI Engineer</title>
-    <meta name="description" content="Portfolio of Taiwo Jegede - Data Analyst, AI & Machine Learning Engineer, and Certified Cloud Computing Specialist.">
-    
-    <!-- Fonts -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Taiwo Jegede · AI Systems Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Fira+Code&display=swap" rel="stylesheet">
-    
-    <!-- Icons (Phosphor Icons) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/case-studies.css">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="studio.css">
+    <link rel="stylesheet" href="chat.css">
+    <script type="importmap">{ "imports": { "three": "./vendor/three-r160.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+    <script src="sounds.js"></script>
+    <script type="module" src="studio.js"></script>
+    <script src="assets/js/chatbot.js" defer></script>
 </head>
-<body>
-
-    <!-- Navigation -->
-    <nav>
-        <div class="container nav-content">
-            <a href="#" class="logo">Taiwo.Jegede</a>
-            <ul class="nav-links">
-                <li><a href="#case-studies">Case Studies</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+<body class="world-page">
+<a class="skip-link" href="about.html">Skip to the written portfolio</a>
+<header class="world-header">
+    <a class="world-wordmark" href="#home">Taiwo Jegede</a>
+    <nav class="world-nav" aria-label="Main navigation">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#activity" data-nav="activity">Activity</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
     </nav>
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-        <div class="container hero-layout">
-            <div class="hero-copy">
-                <p class="hero-kicker">Taiwo Jegede</p>
-                <h1 class="hero-title">AI systems for education and agriculture.</h1>
-                <p class="hero-subtitle">I’m an AI Systems Developer at the University System of New Hampshire, where I built an outreach system that produces <strong>1,000+ personalized enrollment emails each week</strong> for staff review.</p>
-
-                <div class="hero-actions">
-                    <a href="#case-studies" class="btn"><i class="ph ph-squares-four"></i> Read Case Studies</a>
-                    <a href="#contact" class="btn btn-secondary"><i class="ph ph-paper-plane-tilt"></i> Contact Me</a>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sounds"><i class="ph ph-speaker-high" aria-hidden="true"></i></button>
+    <a class="world-resume" href="media/Taiwo-Jegede_Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+</header>
+<main id="world">
+    <div class="world-stage">
+        <canvas id="world-canvas" aria-hidden="true"></canvas>
+        <div class="world-scrim"></div>
+        <div class="world-captions">
+            <section class="caption" data-caption="home">
+                <h1 class="cap-title cap-title--hero">Taiwo Jegede</h1>
+                <p class="cap-lede">AI engineer in Dallas, AWS certified. Five years building AI for healthcare, universities, schools and farms, mostly with private data.</p>
+                <div class="cap-actions">
+                    <a class="w-btn w-btn--primary" href="#work">See my work <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+                    <a class="w-btn" href="media/Taiwo-Jegede_Resume.pdf" download>R&eacute;sum&eacute; <i class="ph ph-download-simple" aria-hidden="true"></i></a>
                 </div>
-
-                <div class="hero-socials">
-                    <a href="https://github.com/TheJegede" target="_blank" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
-                    <a href="https://www.linkedin.com/in/taiwo-jegede" target="_blank" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
-                    <a href="mailto:jegedetaiwo95@gmail.com" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+            </section>
+            <section class="caption" data-caption="work" hidden>
+                <div class="cap-meta"><span>Selected work</span><div class="cap-steps" role="group" aria-label="Projects"></div></div>
+                <h2 class="cap-title project-title"></h2>
+                <p class="cap-result project-result"></p>
+                <p class="cap-body project-body"></p>
+                <p class="cap-tech project-tech"></p>
+                <div class="cap-actions project-actions"></div>
+            </section>
+            <section class="caption" data-caption="experience" hidden>
+                <div class="cap-meta"><span class="role-count"></span></div>
+                <h2 class="cap-title role-title"></h2>
+                <p class="cap-tech role-meta"></p>
+                <div class="cap-actions role-actions" hidden>
+                    <a class="w-btn" href="media/Taiwo-Jegede_Resume.pdf" download>Full r&eacute;sum&eacute; (PDF) <i class="ph ph-download-simple" aria-hidden="true"></i></a>
                 </div>
-            </div>
-
-            <div class="hero-visual" aria-label="Taiwo Jegede portrait and work highlights">
-                <div class="portrait-card glass glass-card">
-                    <img src="./Pinpoint_DSCF6362.jpg" alt="Taiwo Jegede" />
+            </section>
+            <section class="caption" data-caption="activity" hidden>
+                <div class="cap-meta"><span>GitHub activity</span></div>
+                <h2 class="cap-title activity-title">Contributions in the last year</h2>
+                <p class="cap-body">One column per day, oldest at the back. Taller columns are busier days.</p>
+                <div class="cap-actions"><a class="w-btn" href="https://github.com/TheJegede" target="_blank" rel="noopener">GitHub profile <i class="ph ph-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a></div>
+            </section>
+            <section class="caption" data-caption="about" hidden>
+                <div class="cap-meta"><span>Away from the desk</span></div>
+                <h2 class="cap-title">Probably at the movies or the gym.</h2>
+                <p class="cap-body">Or out finding a restaurant I haven't tried. Big Marvel fan; Endgame is my favourite so far.</p>
+                <div class="cap-actions"><a class="w-btn" href="about.html">More about me <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
+            </section>
+            <section class="caption" data-caption="contact" hidden>
+                <div class="cap-meta"><span>Contact</span></div>
+                <h2 class="cap-title">Say hello.</h2>
+                <a class="cap-email" href="mailto:jegedetaiwo95@gmail.com">jegedetaiwo95@gmail.com</a>
+                <div class="cap-actions">
+                    <button class="w-btn w-btn--primary ask-ai" type="button">Ask my AI</button>
+                    <a class="w-btn" href="https://www.linkedin.com/in/taiwo-jegede" target="_blank" rel="noopener">LinkedIn <i class="ph ph-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
+                    <a class="w-btn" href="https://github.com/TheJegede" target="_blank" rel="noopener">GitHub <i class="ph ph-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
                 </div>
-                <div class="proof-panel glass">
-                    <span>Portfolio focus</span>
-                    <strong>Applied AI, RAG, cloud, analytics</strong>
-                </div>
-                <div class="proof-grid">
-                    <div class="proof-chip"><strong>4+</strong><span>years</span></div>
-                    <div class="proof-chip"><strong>AWS</strong><span>certified</span></div>
-                    <div class="proof-chip"><strong>23%</strong><span>ROI lift</span></div>
-                </div>
-            </div>
+                <p class="cap-fine">&copy; 2026 Taiwo Jegede</p>
+            </section>
         </div>
-    </section>
-
-    <section id="case-studies" class="container" aria-labelledby="case-studies-title">
-        <h2 id="case-studies-title">Selected Case Studies</h2>
-        <p class="motion-section-intro">Play a workflow or choose a step to see how each system works.</p>
-
-        <article id="case-usnh" class="case-study" aria-labelledby="case-usnh-title" tabindex="-1">
-            <header>
-                <span class="motion-anchor-glow" aria-hidden="true"></span>
-                <h3 id="case-usnh-title">USNH enrollment outreach</h3>
-                <a href="#experience" class="case-study-link">View professional experience</a>
-            </header>
-            <dl class="case-study-details">
-                <div><dt>Problem</dt><dd>The university needed to replace an enrollment outreach vendor while keeping prospect data on infrastructure it controlled.</dd></div>
-                <div><dt>What I built</dt><dd>I built and deployed a Python application that reads from Slate CRM, retrieves context with pgvector, drafts messages with LiteLLM, and sends approved emails through Microsoft Graph. Staff approve every draft in Streamlit.</dd></div>
-                <div><dt>Result</dt><dd>The system went into production in under a month, produces <strong>1,000+ personalized emails a week</strong>, and eliminated <strong>$580,000 in vendor renewal costs</strong>.</dd></div>
-            </dl>
-            <figure class="motion-preview motion-preview--usnh">
-                <figcaption class="motion-panel-title">
-                    <span>Enrollment outreach</span>
-                    <span class="motion-sample">Sample</span>
-                </figcaption>
-                <div class="motion-stage">
-                    <div id="usnh-frame-0" class="motion-frame">
-                        <p class="motion-frame-title">Enrollment record</p>
-                        <dl class="motion-record"><div><dt>Prospect</dt><dd>Morgan Lee · Example record</dd></div><div><dt>Interest</dt><dd>Computer science</dd></div><div><dt>Next step</dt><dd>Fall application</dd></div></dl>
-                    </div>
-                    <div id="usnh-frame-1" class="motion-frame" hidden>
-                        <p class="motion-frame-title">Outreach draft</p>
-                        <p class="motion-document"><strong>Subject · Your next application step</strong>Hi Morgan, I noticed you’re exploring computer science. Here’s where you can find the fall application checklist and connect with an advisor.</p>
-                    </div>
-                    <div id="usnh-frame-2" class="motion-frame" hidden>
-                        <p class="motion-frame-title">Approved by staff</p>
-                        <p class="motion-document"><strong>Subject · Your next application step</strong>Hi Morgan, here’s the fall application checklist and a link to connect with an advisor.</p><p class="motion-confirmation"><i class="ph ph-check-circle" aria-hidden="true"></i> Ready for approved sending</p>
-                    </div>
-                </div>
-                <div class="motion-controls" hidden>
-                    <button class="motion-play" type="button" aria-label="Play workflow for Enrollment outreach"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
-                    <div class="motion-steps" role="group" aria-label="Workflow steps">
-                        <button type="button" data-step="0" aria-controls="usnh-frame-0" aria-pressed="true">Record</button>
-                        <button type="button" data-step="1" aria-controls="usnh-frame-1" aria-pressed="false">Draft</button>
-                        <button type="button" data-step="2" aria-controls="usnh-frame-2" aria-pressed="false">Staff approval</button>
-                    </div>
-                </div>
-                <span class="motion-status" role="status"></span>
-            </figure>
-        </article>
-
-        <article id="case-goalwright" class="case-study" aria-labelledby="case-goalwright-title" tabindex="-1">
-            <header>
-                <span class="motion-anchor-glow" aria-hidden="true"></span>
-                <h3 id="case-goalwright-title">Goalwright</h3>
-                <a href="https://goalwright.com/" class="case-study-link">Visit the Goalwright pilot</a>
-                <a href="https://github.com/TheJegede/Goalwright" class="case-study-link">View Goalwright on GitHub</a>
-            </header>
-            <dl class="case-study-details">
-                <div><dt>Problem</dt><dd>Special-education teams need to turn teacher input into Individualized Education Programs (IEPs) they can verify and edit.</dd></div>
-                <div><dt>What I built</dt><dd>I built a drafting workflow grounded in federal and state guidance, with deterministic validation, local redaction before cloud generation, and an audit trail.</dd></div>
-                <div><dt>Result</dt><dd>The pilot gives teams a draft with review findings and an editable Word export. A professional reviews the draft as part of the workflow.</dd></div>
-            </dl>
-            <figure class="motion-preview motion-preview--goalwright">
-                <figcaption class="motion-panel-title">
-                    <span>IEP drafting pilot</span>
-                    <span class="motion-sample">Sample</span>
-                </figcaption>
-                <div class="motion-stage">
-                    <div id="goalwright-frame-0" class="motion-frame">
-                        <p class="motion-frame-title">Sample IEP goal</p>
-                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea.</p><span>Fictional example</span></div>
-                    </div>
-                    <div id="goalwright-frame-1" class="motion-frame" hidden>
-                        <p class="motion-frame-title">Review finding</p>
-                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea.</p><mark>Add a measurable mastery criterion.</mark></div>
-                    </div>
-                    <div id="goalwright-frame-2" class="motion-frame" hidden>
-                        <p class="motion-frame-title">Editable Word export</p>
-                        <div class="motion-paper"><strong>Reading comprehension</strong><p>After reading a short passage, the student will identify the main idea in 4 of 5 trials.</p><span>Example IEP draft · Editable .docx</span></div>
-                    </div>
-                </div>
-                <div class="motion-controls" hidden>
-                    <button class="motion-play" type="button" aria-label="Play workflow for IEP drafting pilot"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
-                    <div class="motion-steps" role="group" aria-label="Workflow steps">
-                        <button type="button" data-step="0" aria-controls="goalwright-frame-0" aria-pressed="true">Draft</button>
-                        <button type="button" data-step="1" aria-controls="goalwright-frame-1" aria-pressed="false">Validate</button>
-                        <button type="button" data-step="2" aria-controls="goalwright-frame-2" aria-pressed="false">Word export</button>
-                    </div>
-                </div>
-                <span class="motion-status" role="status"></span>
-            </figure>
-        </article>
-
-        <article id="case-agroadvisor" class="case-study" aria-labelledby="case-agroadvisor-title" tabindex="-1">
-            <header>
-                <span class="motion-anchor-glow" aria-hidden="true"></span>
-                <h3 id="case-agroadvisor-title">AgroAdvisor AR</h3>
-                <a href="https://agroadvisor-eta.vercel.app/" class="case-study-link">Try the AgroAdvisor AR demo</a>
-                <a href="https://github.com/TheJegede/AgroAdvisorAR" class="case-study-link">View AgroAdvisor AR on GitHub</a>
-            </header>
-            <dl class="case-study-details">
-                <div><dt>Problem</dt><dd>Arkansas producers need agricultural guidance that accounts for their county’s soil and weather and is accessible in English or Spanish.</dd></div>
-                <div><dt>What I built</dt><dd>I built a bilingual retrieval system that combines University of Arkansas Extension publications with county-level soil profiles and NOAA forecasts.</dd></div>
-                <div><dt>Result</dt><dd>Rice, soybean, and poultry producers can ask questions in either language and follow citations back to the Extension material behind the guidance.</dd></div>
-            </dl>
-            <figure class="motion-preview motion-preview--agroadvisor">
-                <figcaption class="motion-panel-title">
-                    <span>Arkansas field guidance</span>
-                    <span class="motion-sample">Sample</span>
-                </figcaption>
-                <div class="motion-stage">
-                    <div id="agroadvisor-frame-0" class="motion-frame">
-                        <p class="motion-frame-title">Arkansas County, AR</p>
-                        <p class="motion-question">Where is rice grown in Arkansas?</p><dl class="motion-record"><div><dt>Location</dt><dd>County context</dd></div><div><dt>Crop</dt><dd>Rice</dd></div></dl>
-                    </div>
-                    <div id="agroadvisor-frame-1" class="motion-frame" hidden>
-                        <p class="motion-frame-title">English / Español</p>
-                        <div class="motion-translation"><p><strong lang="en">EN</strong> Rice is grown primarily in eastern Arkansas.</p><p lang="es"><strong>ES</strong> El arroz se cultiva principalmente en el este de Arkansas.</p></div>
-                    </div>
-                    <div id="agroadvisor-frame-2" class="motion-frame" hidden>
-                        <p class="motion-frame-title">Source behind the answer</p>
-                        <div class="motion-source"><i class="ph ph-book-open-text" aria-hidden="true"></i><div><strong>Rice Production in Arkansas</strong><blockquote>“<mark>primarily in the eastern half of the state</mark>”</blockquote><a href="https://www.uaex.uada.edu/farm-ranch/crops-commercial-horticulture/rice/">Open the Arkansas Extension source</a></div></div>
-                    </div>
-                </div>
-                <div class="motion-controls" hidden>
-                    <button class="motion-play" type="button" aria-label="Play workflow for Arkansas field guidance"><span>Play workflow</span><i class="ph ph-play" aria-hidden="true"></i></button>
-                    <div class="motion-steps" role="group" aria-label="Workflow steps">
-                        <button type="button" data-step="0" aria-controls="agroadvisor-frame-0" aria-pressed="true">County &amp; question</button>
-                        <button type="button" data-step="1" aria-controls="agroadvisor-frame-1" aria-pressed="false">Bilingual answer</button>
-                        <button type="button" data-step="2" aria-controls="agroadvisor-frame-2" aria-pressed="false">Extension source</button>
-                    </div>
-                </div>
-                <span class="motion-status" role="status"></span>
-            </figure>
-        </article>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="container animate-on-scroll">
-        <h2>About Me</h2>
-        <div class="about-grid">
-            <div class="about-image glass-card glass">
-                <!-- Using the requested image -->
-                <img src="./Pinpoint_DSCF6362.jpg" alt="Taiwo Jegede" />
-            </div>
-            <div class="about-text glass glass-card" style="padding: 2rem;">
-                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-                    I’m an AI Systems Developer at the University System of New Hampshire, where I built a generative AI application for enrollment outreach. I have a master’s in computer science focused on AI and machine learning and 4+ years of experience building serverless AI applications, predictive models, and data pipelines with <strong>Python</strong>, <strong>SQL</strong>, and <strong>AWS</strong>.
-                </p>
-                <ul>
-                    <li><i class="ph-fill ph-target"></i> <strong>Currently Working On:</strong> An Image Captioning System for the Yoruba Language and refining AI agents for negotiation and study assistance</li>
-                    <li><i class="ph-fill ph-users"></i> <strong>Looking to Collaborate On:</strong> Open-source NLP projects, Data Visualization dashboards, and innovative Supply Chain simulations</li>
-                    <li><i class="ph-fill ph-lightning"></i> <strong>Fun Fact:</strong> I believe great code is like poetry - elegant, efficient, and expressive</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Competencies -->
-    <section id="competencies" class="container animate-on-scroll">
-        <h2>Core Competencies</h2>
-        <div class="competencies-grid">
-            
-            <div class="glass glass-card competency-card">
-                <i class="ph-fill ph-brain competency-icon"></i>
-                <h3>AI & Machine Learning</h3>
-                <ul>
-                    <li>Natural Language Processing</li>
-                    <li>Deep Learning (RNN, LSTM)</li>
-                    <li>Sentiment Analysis & Text Classification</li>
-                    <li>GenAI & LLM Integration</li>
-                    <li>AI Agent Development</li>
-                </ul>
-            </div>
-
-            <div class="glass glass-card competency-card">
-                <i class="ph-fill ph-chart-bar competency-icon"></i>
-                <h3>Data Analysis & Engineering</h3>
-                <ul>
-                    <li>Exploratory Data Analysis</li>
-                    <li>Statistical Modeling & Regression</li>
-                    <li>Data Visualization (Power BI, Tableau)</li>
-                    <li>SQL & Database Management</li>
-                    <li>Healthcare & Supply Chain Analytics</li>
-                </ul>
-            </div>
-
-            <div class="glass glass-card competency-card">
-                <i class="ph-fill ph-cloud competency-icon"></i>
-                <h3>Cloud & DevOps</h3>
-                <ul>
-                    <li>AWS (Lambda, Amplify, Bedrock)</li>
-                    <li>Azure & GCP</li>
-                    <li>Serverless Architecture</li>
-                    <li>CI/CD Pipelines</li>
-                    <li>Docker & Containerization</li>
-                </ul>
-            </div>
-
-            <div class="glass glass-card competency-card">
-                <i class="ph-fill ph-code competency-icon"></i>
-                <h3>Software Development</h3>
-                <ul>
-                    <li>Python (Django, Flask, FastAPI)</li>
-                    <li>JavaScript/TypeScript</li>
-                    <li>Web Development (HTML, CSS)</li>
-                    <li>REST API Development</li>
-                    <li>Version Control (Git/GitHub)</li>
-                </ul>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="container animate-on-scroll">
-        <h2>Education</h2>
-        <div class="timeline">
-            <div class="timeline-item timeline-left">
-                <div class="timeline-content">
-                    <h3>MSc, Computer Science (AI & Machine Learning)</h3>
-                    <h4>East Tennessee State University / Dec 2025</h4>
-                    <p>GPA: 4.0/4.0</p>
-                </div>
-            </div>
-            <div class="timeline-item timeline-right">
-                <div class="timeline-content">
-                    <h3>BSc, Computer Science</h3>
-                    <h4>Tai Solarin University / Sept 2016 - June 2021</h4>
-                    <p>GPA: 4.53/5.0</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="container animate-on-scroll">
-        <h2>Professional Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item timeline-left">
-                <div class="timeline-content">
-                    <h3>AI Systems Developer</h3>
-                    <h4>University System of New Hampshire / Jun 2026 - Present (Remote)</h4>
-                    <ul>
-                        <li>Built and deployed a Python application that produces <strong>1,000+ personalized enrollment emails per week</strong>, using LiteLLM, pgvector, Slate CRM, and Microsoft Graph.</li>
-                        <li>Shipped from prototype to production in under one month and eliminated <strong>$580,000 in vendor renewal costs</strong>.</li>
-                        <li>Kept prospect data on university-controlled infrastructure and built a Streamlit review interface so staff approve every AI draft before sending.</li>
-                    </ul>
-                    <a href="#case-usnh" class="case-study-link">Read the USNH case study</a>
-                </div>
-            </div>
-            <div class="timeline-item timeline-right">
-                <div class="timeline-content">
-                    <h3>AI Engineer & Senior Data Analyst</h3>
-                    <h4>East Tennessee State University / Jan 2024 - Dec 2025</h4>
-                    <ul>
-                        <li>Architected and launched a Generative AI negotiation simulation leveraging AWS Bedrock and AWS Lambda to deliver automated, real-time role-play scenarios for students.</li>
-                        <li>Boosted campaign ROI by 23% by conducting cohort and funnel analysis on unstructured behavioral data to train predictive models and resolve key drop-off points.</li>
-                        <li>Led a cross-functional team to deploy a serverless NLP system utilizing AWS Comprehend and AWS Lambda, enabling real-time sentiment analysis and automatic feedback summarization.</li>
-                        <li>Reduced manual reporting hours by 40% by engineering automated Python and SQL data ingestion pipelines to streamline monthly reporting packages.</li>
-                        <li>Built interactive Power BI dashboards to track program health, supporting an 18% increase in retention metrics.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item timeline-left">
-                <div class="timeline-content">
-                    <h3>Data Analyst & Data Engineer</h3>
-                    <h4>Doctall Telemedicine / Sept 2021 - Dec 2023</h4>
-                    <ul>
-                        <li>Scaled provider capacity by 200% (5 to 15 daily consults) and drove a $3M increase in sales by re-architecting clinical data pipelines.</li>
-                        <li>Architected end-to-end ETL pipelines and optimized SQL queries that reduced clinical data retrieval turnaround time by 50%.</li>
-                        <li>Re-architected the Master Data ecosystem to resolve discrepancies, ensuring a Single Source of Truth and 100% HIPAA compliance.</li>
-                        <li>Prevented customer churn and reduced critical downtime by 37% by performing root cause analysis on payment and operational data.</li>
-                        <li>Conducted rigorous statistical analysis and A/B testing on platform features to assess provider efficiency, guiding the product roadmap.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Dashboard -->
-    <section id="skills" class="container animate-on-scroll">
-        <h2>Technical Skills Dashboard</h2>
-        <div style="max-width: 900px; margin: 0 auto; padding-top: 2rem;" class="animate-on-scroll">
-            
-            <div class="skills-category">
-                <h3><i class="ph-fill ph-brain"></i> AI / Machine Learning</h3>
-                <div class="skill-pills">
-                    <div class="skill-pill"><i class="ph-fill ph-code"></i> Python</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-TensorFlow-FF6F00?logo=tensorflow&logoColor=white&style=flat" alt="TF" style="border-radius:2px"/> TensorFlow</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-PyTorch-EE4C2C?logo=pytorch&logoColor=white&style=flat" alt="PT" style="border-radius:2px"/> PyTorch</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-HuggingFace-FFD21E?logo=huggingface&logoColor=black&style=flat" alt="HF" style="border-radius:2px"/> HuggingFace</div>
-                    <div class="skill-pill">NLP & GenAI</div>
-                </div>
-            </div>
-
-            <div class="skills-category">
-                <h3><i class="ph-fill ph-database"></i> Data & Cloud</h3>
-                <div class="skill-pills">
-                    <div class="skill-pill"><i class="ph-fill ph-database"></i> SQL</div>
-                    <div class="skill-pill">R</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-Pandas-150458?logo=pandas&logoColor=white&style=flat" alt="Pandas" style="border-radius:2px"/> Pandas</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-AWS-232F3E?logo=amazon-aws&logoColor=white&style=flat" alt="AWS" style="border-radius:2px"/> AWS</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-Power_BI-F2C811?logo=powerbi&logoColor=black&style=flat" alt="PBI" style="border-radius:2px"/> Power BI</div>
-                </div>
-            </div>
-
-            <div class="skills-category">
-                <h3><i class="ph-fill ph-globe"></i> Web & Development</h3>
-                <div class="skill-pills">
-                    <div class="skill-pill"><i class="ph-fill ph-file-js"></i> JavaScript</div>
-                    <div class="skill-pill">TypeScript</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-FastAPI-009688?logo=fastapi&logoColor=white&style=flat" alt="FastAPI" style="border-radius:2px"/> FastAPI</div>
-                    <div class="skill-pill"><img src="https://img.shields.io/badge/-Docker-2496ED?logo=docker&logoColor=white&style=flat" alt="Docker" style="border-radius:2px"/> Docker</div>
-                    <div class="skill-pill"><i class="ph-fill ph-git-branch"></i> Git</div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Featured Projects -->
-    <section id="projects" class="container animate-on-scroll">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-
-            <div class="glass glass-card project-card project-card--featured">
-                <div class="project-header">
-                    <i class="ph-fill ph-plant project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://agroadvisor-eta.vercel.app/" target="_blank" title="Live Demo"><i class="ph ph-arrow-square-out"></i></a>
-                        <a href="https://github.com/TheJegede/AgroAdvisorAR" target="_blank" title="GitHub Repository"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">AgroAdvisor AR</h3>
-                <p class="project-desc">Bilingual RAG agricultural advisory platform for Arkansas farmers, grounding rice, soybean, poultry, and spray-compliance guidance in Extension documents, live soil data, weather context, and citation safeguards.</p>
-                <a href="#case-agroadvisor" class="case-study-link">Read the AgroAdvisor AR case study</a>
-                <div class="project-tech">
-                    <span>React 19</span> <span>FastAPI</span> <span>Pinecone</span> <span>Supabase</span> <span>Groq</span> <span>Gemini</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card project-card--featured">
-                <div class="project-header">
-                    <i class="ph-fill ph-seal-check project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://goalwright.com/" target="_blank" title="Live Pilot"><i class="ph ph-arrow-square-out"></i></a>
-                        <a href="https://github.com/TheJegede/Goalwright" target="_blank" title="GitHub Repository"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Goalwright</h3>
-                <p class="project-desc">AI-assisted IEP documentation product with RAG-grounded drafting, deterministic federal and state validation, local PII redaction, audit logging, human review gates, and .docx export for special-education teams.</p>
-                <a href="#case-goalwright" class="case-study-link">Read the Goalwright case study</a>
-                <div class="project-tech">
-                    <span>FastAPI</span> <span>React</span> <span>TypeScript</span> <span>Gemini</span> <span>SQLCipher</span> <span>sqlite-vec</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-robot project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://github.com/TheJegede/TheAINegotiator" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">AI Negotiation Agent</h3>
-                <p class="project-desc">An intelligent AI agent designed for supply chain negotiations using strategic algorithms and real-time simulation.</p>
-                <div class="project-tech">
-                    <span>Python</span> <span>Streamlit</span> <span>NLP</span> <span>AI Agents</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-cloud-arrow-up project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://github.com/TheJegede/Negotiator" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Advanced Negotiation System</h3>
-                <p class="project-desc">Cloud-native negotiation platform migrated to AWS Lambda + Amplify with a scalable FastAPI RESTful backend.</p>
-                <div class="project-tech">
-                    <span>FastAPI</span> <span>AWS Lambda</span> <span>AWS Amplify</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-translate project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://github.com/TheJegede/NaturalLanguageProcessing" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">NLP Suite</h3>
-                <p class="project-desc">Comprehensive suite including VADER Sentiment Analysis, NER tagging, Spam Detection, and Topic Modeling implementations.</p>
-                <div class="project-tech">
-                    <span>TensorFlow</span> <span>NLTK</span> <span>Keras</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-chart-line-up project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://github.com/TheJegede/Exploratory-Data-Analysis" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">EDA Portfolio</h3>
-                <p class="project-desc">Statistical analysis projects including Titanic Survival Prediction (97.2% acc) and interactive Power BI dashboards.</p>
-                <div class="project-tech">
-                    <span>Pandas</span> <span>Seaborn</span> <span>Power BI</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-users project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://whychurn.streamlit.app/" target="_blank" title="Live Demo"><i class="ph ph-arrow-square-out"></i></a>
-                        <a href="https://github.com/TheJegede/Customer_ChurnPred" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Customer Churn Prediction</h3>
-                <p class="project-desc">End-to-end ML pipeline that identifies at-risk telecom customers, ranks them by churn probability (0.808 recall, 0.848 AUC-ROC), and explains predictions via an interactive Streamlit dashboard.</p>
-                <div class="project-tech">
-                    <span>XGBoost</span> <span>Optuna</span> <span>MLflow</span> <span>Streamlit</span> <span>Docker</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-graduation-cap project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://enrollementdecline.streamlit.app/" target="_blank" title="Live Demo"><i class="ph ph-arrow-square-out"></i></a>
-                        <a href="https://github.com/TheJegede/EnrollementDecline" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Enrollment Decline AI System</h3>
-                <p class="project-desc">Three AI modules tackling the 2025 higher-ed demographic cliff: SARIMA/Prophet forecasting, XGBoost lead and yield prediction with bias audit, and a RAG admissions chatbot with 100% trick-refusal rate.</p>
-                <div class="project-tech">
-                    <span>Python</span> <span>Streamlit</span> <span>SARIMA</span> <span>XGBoost</span> <span>SHAP</span> <span>ChromaDB</span> <span>Groq</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-user-check project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://studentretentionsystem.streamlit.app/" target="_blank" title="Live Demo"><i class="ph ph-arrow-square-out"></i></a>
-                        <a href="https://github.com/TheJegede/StudentRetentionSystem" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Student Retention AI System</h3>
-                <p class="project-desc">Identifies at-risk students 6-8 weeks before formal academic warnings using behavioral signals from 32K OULAD records. Calibrated XGBoost achieves 0.844 AUC-ROC with SHAP-explained advisor dashboard.</p>
-                <div class="project-tech">
-                    <span>Python</span> <span>XGBoost</span> <span>SHAP</span> <span>Streamlit</span> <span>scikit-learn</span>
-                </div>
-            </div>
-
-            <div class="glass glass-card project-card">
-                <div class="project-header">
-                    <i class="ph-fill ph-brain project-icon"></i>
-                    <div class="project-links">
-                        <a href="https://mental-health-application.streamlit.app/" target="_blank" title="Live Demo"><i class="ph ph-arrow-square-out"></i></a>
-                        <a href="https://github.com/TheJegede/Mental-Health-Application" target="_blank"><i class="ph ph-github-logo"></i></a>
-                    </div>
-                </div>
-                <h3 class="project-title">Mental Health Early-Warning AI</h3>
-                <p class="project-desc">AI triage tool for campus counseling centers: behavioral risk classifier, NLP distress detector with LIME explainability, and a crisis-aware chatbot with mandatory override layer. Advisor aid, not clinical diagnosis.</p>
-                <div class="project-tech">
-                    <span>Python</span> <span>XGBoost</span> <span>DistilBERT</span> <span>LIME</span> <span>ChromaDB</span> <span>Groq</span> <span>Streamlit</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section id="certificates" class="container animate-on-scroll">
-        <h2>Certificates & Verifications</h2>
-        <div class="certificates-grid">
-            
-            <a href="https://www.credly.com/badges/4d0c2be7-5c6b-4326-961f-4e5a9273f486/public_url" target="_blank" class="glass glass-card certificate-card" style="text-decoration: none; color: inherit;">
-                <div class="cert-image-container" style="background: transparent;">
-                    <img src="assets/Contents/aws-certified-machine-learning-engineer-associate.png" alt="AWS Certified Machine Learning Engineer">
-                </div>
-                <h3 class="cert-title">AWS Certified Machine Learning Engineer</h3>
-                <p class="cert-issuer">AWS</p>
-            </a>
-
-            <a href="https://www.credly.com/badges/0d432dd9-10d4-4895-93e8-7ad3e2ac75d0/public_url" target="_blank" class="glass glass-card certificate-card" style="text-decoration: none; color: inherit;">
-                <div class="cert-image-container" style="background: transparent;">
-                    <img src="assets/Contents/aws-certified-ai-practitioner.png" alt="AWS Certified AI Practitioner">
-                </div>
-                <h3 class="cert-title">AWS Certified AI Practitioner</h3>
-                <p class="cert-issuer">AWS</p>
-            </a>
-
-            <a href="https://www.credly.com/badges/4ae1a0a0-3418-48cb-9cbb-910f8471156e/public_url" target="_blank" class="glass glass-card certificate-card" style="text-decoration: none; color: inherit;">
-                <div class="cert-image-container" style="background: transparent;">
-                    <img src="assets/Contents/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner">
-                </div>
-                <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
-                <p class="cert-issuer">AWS</p>
-            </a>
-
-            <a href="https://www.credly.com/badges/a3f9a2b1-c303-4247-b4b2-83dfd034baaa/public_url" target="_blank" class="glass glass-card certificate-card" style="text-decoration: none; color: inherit;">
-                <div class="cert-image-container" style="background: transparent;">
-                    <img src="assets/Contents/Coursera.png" alt="Google Data Analytics">
-                </div>
-                <h3 class="cert-title">Google Data Analytics Professional</h3>
-                <p class="cert-issuer">Coursera</p>
-            </a>
-
-            <a href="https://www.credly.com/badges/33f6f541-b361-4608-a1b8-de7514a40eee/public_url" target="_blank" class="glass glass-card certificate-card" style="text-decoration: none; color: inherit;">
-                <div class="cert-image-container" style="background: transparent;">
-                    <img src="assets/Contents/it-specialist-data-analytics.png" alt="IT Specialist Data Analytics">
-                </div>
-                <h3 class="cert-title">IT Specialist Data Analytics</h3>
-                <p class="cert-issuer">Certiport</p>
-            </a>
-
-            <a href="https://www.credly.com/badges/901aaa48-792a-4848-a246-e126c79a60cc/public_url" target="_blank" class="glass glass-card certificate-card" style="text-decoration: none; color: inherit;">
-                <div class="cert-image-container" style="background: transparent;">
-                    <img src="assets/Contents/aws-educate-machine-learning-foundations-training-b.png" alt="AWS Educate Machine Learning Foundations">
-                </div>
-                <h3 class="cert-title">AWS Educate ML Foundations</h3>
-                <p class="cert-issuer">AWS</p>
-            </a>
-
-        </div>
-    </section>
-
-    <section id="achievements" class="container animate-on-scroll" style="text-align: center;">
-        <h2>GitHub Stats & Achievements</h2>
-        <div class="stats-grid">
-            <div class="glass glass-card" style="padding: 1rem;"><img src="https://github-readme-stats.vercel.app/api?username=TheJegede&show_icons=true&bg_color=000&title_color=fff&text_color=a1a1aa&icon_color=fff&border_color=333&include_all_commits=true&count_private=true&hide_border=true" alt="GitHub Stats"></div>
-            <div class="glass glass-card" style="padding: 1rem;"><img src="https://github-profile-trophy.vercel.app/?username=TheJegede&theme=gruvbox_dark&no-frame=true&no-bg=false&margin-w=4&row=2&column=3" alt="GitHub Trophies"></div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <footer id="contact">
-        <div class="container animate-on-scroll">
-            
-            <div class="glass glass-card contact-container">
-                <h2>Let's Get In Touch!</h2>
-                <p>Have an exciting project, a role to discuss, or just want to connect? I'd love to hear from you!</p>
-                
-                <form id="contact-form" class="contact-form" action="https://formspree.io/f/xbdwllng" method="POST">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" class="form-control" placeholder="How can I help you?" required></textarea>
-                    </div>
-                    <button type="submit" class="btn"><i class="ph-fill ph-paper-plane-right"></i> Send Message</button>
-                    <div id="form-status" class="form-status" aria-live="polite"></div>
-                </form>
-            </div>
-
-            <div class="philosophy" style="margin-top: 4rem;">
-                "Data is the new oil, but insights are the refined fuel that powers intelligent decisions."
-            </div>
-            
-            <div class="footer-socials">
-                <a href="https://github.com/TheJegede" target="_blank" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
-                <a href="https://www.linkedin.com/in/taiwo-jegede" target="_blank" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>
-                <a href="mailto:jegedetaiwo95@gmail.com" aria-label="Email"><i class="ph-fill ph-envelope-simple"></i></a>
-            </div>
-
-            <p class="copyright">© 2026 Taiwo Jegede. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/spider-cursor.js"></script>
-
-    <!-- AI Portfolio Assistant -->
-    <div id="chat-widget" aria-label="Portfolio Assistant">
+        <p class="world-scroll" aria-hidden="true">Scroll<i></i></p>
+        <div class="world-status" role="status"></div>
+    </div>
+    <div class="world-stops" aria-hidden="true">
+        <div class="stop" id="home" data-stop="home"></div>
+        <div class="stop stop--project" id="work" data-stop="goalwright"></div>
+        <div class="stop stop--project" data-stop="agroadvisor"></div>
+        <div class="stop stop--project" data-stop="retention"></div>
+        <div class="stop stop--project" data-stop="enrollment"></div>
+        <div class="stop stop--project" data-stop="churn"></div>
+        <div class="stop stop--role" id="experience" data-stop="experience" data-role="0"></div>
+        <div class="stop stop--role" data-stop="experience" data-role="1"></div>
+        <div class="stop stop--role" data-stop="experience" data-role="2"></div>
+        <div class="stop" id="activity" data-stop="activity"></div>
+        <div class="stop" id="about" data-stop="about"></div>
+        <div class="stop" id="contact" data-stop="contact"></div>
+    </div>
+</main>
+<div id="chat-widget" aria-label="Portfolio Assistant">
 
       <button id="chat-bubble" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Taiwo's AI Assistant">
         <i class="ph ph-chat-circle-dots" id="chat-icon-open"></i>
@@ -707,8 +153,5 @@
 
       </div>
     </div>
-
-    <script src="assets/js/case-studies.js"></script>
-    <script src="assets/js/chatbot.js"></script>
 </body>
 </html>
