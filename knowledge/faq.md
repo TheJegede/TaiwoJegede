@@ -59,9 +59,13 @@ Taiwo is an advanced Power BI user — including complex DAX measures, row-level
 
 Yes. Taiwo operates best when bridging deep technical work with tangible business outcomes — which is exactly what early-stage environments demand. At ETSU he operated with high autonomy, owned end-to-end delivery from architecture to deployment, and had to translate technical constraints for non-technical academic leadership. At Doctall he re-architected core infrastructure in a resource-constrained environment with real clinical stakes. He's comfortable with ambiguity, fast iteration, and wearing multiple hats.
 
+## "Where is Taiwo based?" / "Where does Taiwo live?" / "What is his location?"
+
+Taiwo is based in Dallas, Texas. He works remotely for the University System of New Hampshire and is open to relocating anywhere in the United States.
+
 ## "What are you currently working on?"
 
-Taiwo is currently building a Yoruba Language Image Captioning System — a multimodal AI system that generates image captions in the Yoruba language, addressing the gap in NLP tools for low-resource African languages. He is also refining AI agents for supply chain negotiation scenarios. Both projects are active and on his GitHub at github.com/TheJegede.
+Taiwo is currently building Mentoraas, an AI pipeline that reads academic transcripts for graduate admissions. It turns a PDF transcript into structured data, checks that the issuing institution is real, converts the GPA to the US 4.0 scale across grading systems from 58+ countries, and checks whether the student's courses meet a program's prerequisites, with admissions staff reviewing the results. The repository is private for now. Other projects, including a Yoruba language image captioning system and AI negotiation agents, are on his GitHub at github.com/TheJegede.
 
 ## "How can I contact Taiwo?"
 

@@ -1,5 +1,5 @@
 # Taiwo Jegede
-Jonesboro, AR (Will Relocate) | (423)-676-1023 | jegedetaiwo95@gmail.com | LinkedIn: linkedin.com/in/taiwo-jegede | GitHub: github.com/TheJegede
+Dallas, TX (Will Relocate) | (423)-676-1023 | jegedetaiwo95@gmail.com | LinkedIn: linkedin.com/in/taiwo-jegede | GitHub: github.com/TheJegede
 
 ## PROFESSIONAL SUMMARY
 AI Engineer and Senior Data Analyst with a Master's in Artificial Intelligence and 4+ years of experience in architecting serverless AI products, performance monitoring, and scalable data pipelines. Specializes in translating complex unstructured behavioral data into rigorous statistical models and actionable strategies. Expert in Python, SQL, NLP (BERT, Transformers), Power BI, and AWS (Bedrock, Lambda, Glue), with a proven track record of leading technical initiatives that drove a 23% ROI increase and reduced data retrieval latency by 50%.
@@ -50,5 +50,5 @@ AI Engineer and Senior Data Analyst with a Master's in Artificial Intelligence a
 - IT Specialist Data Analytics (Certiport)
 
 ## LOCATION & AVAILABILITY
-- Location: Jonesboro, AR — open to relocation anywhere in the US
+- Location: Dallas, TX — open to relocation anywhere in the US
 - Work Authorization: Authorized to work in the US on OPT. STEM OPT application in processing. Does not require employer visa sponsorship.

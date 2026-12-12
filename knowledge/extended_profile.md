@@ -6,7 +6,7 @@
 
 **Work model preference:** Highly flexible — open to on-site, hybrid, or fully remote roles. Has previously accepted a five-days-a-week on-site position and is willing to relocate anywhere in the US for the right opportunity.
 
-**Willing to relocate:** Yes — currently in Jonesboro, AR and open to relocating anywhere in the United States for the right opportunity.
+**Willing to relocate:** Yes — currently based in Dallas, Texas and open to relocating anywhere in the United States for the right opportunity.
 
 **Work authorization:** Authorized to work in the US on OPT, with a STEM OPT application currently in processing. Does not require employer visa sponsorship.
 
@@ -32,7 +32,9 @@ The fixed-term graduate assistantship at East Tennessee State University was tie
 
 ## Current Projects
 
-- **Yoruba Language Image Captioning System:** Building a multimodal system to generate image captions in Yoruba, addressing the critical gap in NLP resources for low-resource African languages. Combines computer vision (CNN encoder) with a seq2seq language model fine-tuned on a custom Yoruba corpus.
+- **Mentoraas (current main project):** An AI pipeline that reads academic transcripts for graduate admissions. It turns a PDF transcript into structured data, checks that the issuing institution is real, converts the GPA to the US 4.0 scale (it handles 5.0 CGPA, 100-point and US 4-point systems from 58+ countries), and checks whether the student's courses meet a graduate program's prerequisites. Admissions staff review the results in a web app. Built with Python, LlamaParse, LangGraph, ChromaDB, Gemini, FastAPI and React. The repository is private for now.
+
+- **Yoruba Language Image Captioning System:** A multimodal system to generate image captions in Yoruba, addressing the critical gap in NLP resources for low-resource African languages. Combines computer vision (CNN encoder) with a seq2seq language model fine-tuned on a custom Yoruba corpus.
 
 - **AI Negotiation Agents:** Refining intelligent agents that simulate multi-party supply chain negotiations, with a focus on strategic reasoning and real-time scenario adaptation.
 
@@ -49,6 +51,7 @@ At ETSU, Taiwo led a cross-functional team to deploy a serverless NLP system usi
 
 ## Interests Outside Work
 
-- **Nutrition & Wellness:** Actively researches dietary science — the benefits of whole foods, micronutrient timing, and how nutrition intersects with cognitive performance.
-- **Creative Writing & Storytelling:** Enjoys crafting narrative-driven content and exploring digital communication and persuasion.
-- **Personal AI Projects:** Builds experimental AI systems beyond the resume — currently developing a Yoruba language captioning system and exploring multimodal architectures for low-resource languages.
+- **Movies:** Watches a lot of movies. He is a big Marvel fan, and Avengers: Endgame is his favourite Marvel movie so far.
+- **Fitness:** Goes to the gym regularly.
+- **Exploring:** Likes trying new restaurants, visiting new places and getting out into nature. Las Vegas is where he would send a friend.
+- **Personal AI Projects:** Builds experimental AI systems beyond the resume — currently building Mentoraas, and has also worked on a Yoruba language captioning system and explored multimodal architectures for low-resource languages.
