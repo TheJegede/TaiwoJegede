@@ -3,8 +3,10 @@ import about from '../about.html';
 
 const profile = (about.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '')
   .replace(/<figure[\s\S]*?<\/figure>|<form[\s\S]*?<\/form>/g, '')
-  .replace(/<a [^>]*href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/g, '$2 ($1)')
-  .replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  .replace(/<a [^>]*href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/g, '$2 ($1) ')
+  .split(/<\/?(?:section|article)\b[^>]*>/i)
+  .map(block => block.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim())
+  .filter(Boolean).join('\n\n');
 
 const GEMINI_GENERATE_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
@@ -20,7 +22,8 @@ const PRIVATE_TOPIC = /\b(salary|compensation|pay range|visa|immigration|sponsor
 const CONTACT = 'Please contact Taiwo directly at jegedetaiwo95@gmail.com for that detail.';
 const SYSTEM_PROMPT = `Answer recruiters’ questions about Taiwo Jegede in the third person.
 Use only the portfolio below. Be specific and concise, usually 2–4 sentences.
-When asked about USNH, lead with Taiwo’s job title. Enrollment outreach is one example of his work there.
+Use only the matching Experience entry for an employer. The introduction covers his whole career.
+At USNH, lead with Taiwo’s job title and give enrollment outreach as one project. His healthcare work was at Doctall.
 Mentoraas is a side project. Separate test results from production results.
 Never infer salary, immigration details, availability dates, or guarantees from the profile.
 If the profile does not answer the question, respond exactly: ${CONTACT}

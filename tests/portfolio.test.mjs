@@ -49,9 +49,12 @@ test('assistant uses only published facts, makes one call and routes related wor
   }), { GEMINI_API_KEY:'test' });
   const mock = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.match(url,/generateContent$/);
-    const request = JSON.stringify(JSON.parse(options.body).systemInstruction);
+    const request = String(JSON.parse(options.body).systemInstruction.parts[0].text);
     assert.match(request,/Mentoraas/);
     assert.match(request,/580,000/);
+    const jobs = request.split('\n\n').filter(part => part.includes('AI Systems Developer') && part.includes('1,000+'));
+    assert.equal(jobs.length, 1);
+    assert.doesNotMatch(jobs[0], /healthcare|Doctall|East Tennessee/i);
     assert.doesNotMatch(request,/salary expectations|immigration status|<script|Morgan Lee|4 of 5 trials/);
     return Response.json({ candidates:[{finishReason:'STOP',content:{parts:[{text:'Test answer.'}]}}] });
   });
