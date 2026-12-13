@@ -84,7 +84,7 @@ function wrap(context, text, x, y, width, step) {
             y += step;
             line = "";
         }
-        line += word + " ";
+        line += `${word} `;
     }
     if (line) context.fillText(line.trim(), x, y);
     return y;
@@ -130,7 +130,6 @@ export function createRoom(canvas, roles) {
     const deskTop = new T.MeshPhysicalMaterial({ color: "#a3a6aa", roughness: .5, clearcoat: .22, clearcoatRoughness: .42, envMapIntensity: .3 });
     const laminate = standard("#25282c", .58, .1);
     const blackMetal = standard("#151618", .42, .55);
-    const warmMetal = standard("#a87a4a", .32, .85);
     const steel = standard("#2a2e33", .5, .55);
     const paper = standard("#e6e0cf", .9);
     const plasterTexture = texture(surface(256, 256, (x, y, noise) => {
@@ -219,7 +218,7 @@ export function createRoom(canvas, roles) {
     // Plank floor: the Wood Floor scan tiled at its real size (1.7 m square).
     box(scanned(new T.MeshStandardMaterial({ color: "#6b4630", roughness: .83 }), "wood_floor", 18 / 1.7, 12.5 / 1.7), 0, -.006, 0, 18, .025, 12.5);
     // Cork board with prints of the real work, repainted as the screenshots load.
-    const cork = surface(840, 536, (x, y, n) => {
+    const cork = surface(840, 536, (_x, _y, n) => {
         const fleck = n > .44 ? -26 : n < -.46 ? 18 : 0;
         return [139 + n * 22 + fleck, 104 + n * 18 + fleck, 70 + n * 14 + fleck];
     });
@@ -527,7 +526,7 @@ export function createRoom(canvas, roles) {
         coverFace.material.map.needsUpdate = true;
     });
     const pageEdge = new T.MeshStandardMaterial({
-        map: texture(surface(64, 256, (x, y, noise) => {
+        map: texture(surface(64, 256, (_x, y, noise) => {
             const tone = (y % 3 === 0 ? 200 : 226) + noise * 10;
             return [tone, tone - 5, tone - 16];
         })),
@@ -560,22 +559,22 @@ export function createRoom(canvas, roles) {
             const y = top + index * 150;
             c.fillStyle = index === active ? "#8a2f2a" : "#26231f";
             c.beginPath(); c.arc(100, y, index === active ? 12 : 9, 0, Math.PI * 2); c.fill();
-            c.fillStyle = "#5e5952"; c.font = serif(400, 26, "italic"); c.fillText(role.dates.match(/\d{4}/)[0], 136, y - 16);
+            c.fillStyle = "#302a24"; c.font = serif(700, 28); c.fillText(role.dates.match(/\d{4}/)[0], 136, y - 16);
             c.fillStyle = "#1f1d1a"; c.font = serif(700, 31);
             wrap(c, role.title, 136, y + 24, 540, 36);
         }
-        c.fillStyle = "#6f6a62"; c.font = serif(400, 27, "italic");
+        c.fillStyle = "#302a24"; c.font = serif(700, 28);
         c.fillText(roles[active].company, 82, 960);
     }));
     const detailPages = roles.map((role, number) => pageCanvas((c) => {
-        c.fillStyle = "#6f6a62"; c.font = serif(400, 26, "italic");
+        c.fillStyle = "#302a24"; c.font = serif(700, 29);
         c.fillText(role.dates, 80, 112);
         c.fillStyle = "#1f1d1a"; c.font = serif(700, role.title.length > 24 ? 50 : 58);
         const titleBottom = wrap(c, role.title, 80, 176, 600, 58);
-        c.fillStyle = "#6f6a62"; c.font = serif(400, 26, "italic");
-        c.fillText(role.company, 80, titleBottom + 44);
-        c.fillStyle = "#1a1815"; c.font = serif(400, 33);
-        let y = Math.max(310, titleBottom + 128);
+        c.fillStyle = "#302a24"; c.font = serif(700, 29);
+        const employerBottom = wrap(c, role.company, 80, titleBottom + 46, 600, 36);
+        c.fillStyle = "#14110d"; c.font = serif(400, 35);
+        let y = Math.max(310, employerBottom + 76);
         for (const text of role.notes) {
             c.fillText("—", 80, y);
             y = wrap(c, text, 128, y, 552, 40) + 80;
@@ -681,14 +680,6 @@ export function createRoom(canvas, roles) {
         context.fillRect(0, 0, 1280, 720);
     };
 
-    // Real product screens, saved at the canvas size (1600 x 828) so nothing is enlarged.
-    const screenViews = {
-        goalwright: { url: "goalwright.com", background: "#fbfaf7" },
-        agroadvisor: { url: "agroadvisor-eta.vercel.app", background: "#1d3326" },
-        retention: { url: "studentretentionsystem.streamlit.app" },
-        enrollment: { url: "enrollementdecline.streamlit.app" },
-        churn: { url: "whychurn.streamlit.app" },
-    };
     function browserBar(url) {
         context.fillStyle = "#e3e1db"; context.fillRect(0, 0, 1280, 58);
         context.fillStyle = "#fbfaf7"; context.beginPath(); context.roundRect(150, 12, 760, 34, 17); context.fill();
@@ -700,21 +691,30 @@ export function createRoom(canvas, roles) {
     // Switching projects plays like a page load: an amber progress line runs under the address bar
     // while the new page rises a few pixels into place. `animate` is false for reduced motion.
     let screenAnimation = 0;
-    function setScreen(key, image, animate = false) {
-        const view = screenViews[key];
+    function setScreen(project, image, animate, frame) {
         const ready = image?.complete && image.naturalWidth;
-        const [x, y, w, h] = view.crop ?? [0, 0, image?.naturalWidth || 1, (image?.naturalWidth || 1) * 662 / 1280];
+        const w = image.naturalWidth || 1, h = image.naturalHeight || 1;
         const scale = Math.min(1280 / w, 662 / h);
         const paint = (t) => {
             const page = 1 - (1 - Math.min(1, Math.max(0, (t - .12) / .88))) ** 3;   // ease-out
-            shadeScreen(view.background ?? "#0e1117");
-            if (ready) {
+            shadeScreen(frame ? "#f3eee1" : "#17191d");
+            if (frame) {
                 context.save();
                 context.globalAlpha = page;
-                context.drawImage(image, x, y, w, h, (1280 - w * scale) / 2, 58 + (1 - page) * 34, w * scale, h * scale);
+                context.fillStyle = "#835024";
+                context.font = "bold 44px sans-serif";
+                context.fillText(`Sample  /  ${frame.title}`, 84, 191);
+                context.fillStyle = "#24211b";
+                context.font = "56px Georgia, serif";
+                wrap(context, frame.body, 84, 310, 1100, 76);
+                context.restore();
+            } else if (ready) {
+                context.save();
+                context.globalAlpha = page;
+                context.drawImage(image, 0, 0, w, h, (1280 - w * scale) / 2, 58 + (1 - page) * 34, w * scale, h * scale);
                 context.restore();
             }
-            browserBar(view.url);
+            browserBar(new URL(project.site).hostname);
             if (t < 1) {
                 context.globalAlpha = 1 - Math.max(0, (t - .7) / .3);
                 context.fillStyle = "#e0a46b";

@@ -1,0 +1,15 @@
+**/.env*
+**/*.env
+**/.wrangler
+**/.impeccable
+.audit/
+worker/
+knowledge/
+scripts/
+tests/
+docs/
+test-results/
+portfolio-*-preview/
+*.md
+*.log
+.gitignore

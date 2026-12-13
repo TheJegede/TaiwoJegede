@@ -52,7 +52,8 @@
     };
 
     let ctx = null, noiseBuf = null, room = null;
-    let muted = localStorage.getItem(STORE) === "1";
+    let muted = false;
+    try { muted = localStorage.getItem(STORE) === "1"; } catch { /* No persistent storage. */ }
 
     function context() {
         if (!ctx) {
@@ -143,7 +144,7 @@
 
     function setMuted(value) {
         muted = value;
-        localStorage.setItem(STORE, value ? "1" : "0");
+        try { localStorage.setItem(STORE, value ? "1" : "0"); } catch { /* Session only. */ }
         for (const button of document.querySelectorAll(".sound-toggle")) {
             button.setAttribute("aria-pressed", String(value));
             button.setAttribute("aria-label", value ? "Turn sounds on" : "Mute sounds");
@@ -164,30 +165,5 @@
             const link = event.target.closest("a[href]");
             if (link && /(^|\/)(about|index)\.html(#.*)?$/.test(link.getAttribute("href"))) play("navigate");
         });
-
-        // Chat: watch the shared widget instead of editing the live site's chatbot.js.
-        const panel = document.getElementById("chat-panel");
-        let openedAt = 0;
-        if (panel) new MutationObserver(() => {
-            const open = panel.classList.contains("chat-panel--open");
-            if (open === panel._wasOpen) return;
-            panel._wasOpen = open;
-            if (open) openedAt = performance.now();
-            play(open ? "open" : "close");
-        }).observe(panel, { attributes: true, attributeFilter: ["class"] });
-        const messages = document.getElementById("chat-messages");
-        if (messages) new MutationObserver((records) => {
-            for (const record of records) for (const node of record.addedNodes) {
-                if (!node.classList?.contains("chat-msg")) continue;
-                if (node.classList.contains("chat-msg--user")) play("send");
-                else if (!node.classList.contains("chat-msg--typing") && panel?._wasOpen && performance.now() - openedAt > 400) play("receive"); // not the greeting that arrives with the panel
-            }
-        }).observe(messages, { childList: true });
-
-        // Workflow players: a tick each time a step becomes the current one.
-        for (const step of document.querySelectorAll(".motion-preview [data-step]")) {
-            new MutationObserver(() => { if (step.getAttribute("aria-pressed") === "true") play("tick"); })
-                .observe(step, { attributes: true, attributeFilter: ["aria-pressed"] });
-        }
     });
 })();

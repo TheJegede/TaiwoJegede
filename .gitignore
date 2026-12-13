@@ -8,3 +8,8 @@ PRODUCT.md
 worker/.wrangler/
 .wrangler/
 .impeccable/
+
+# Local experiments and browser output
+portfolio-*-preview/
+test-results/
+debug.log

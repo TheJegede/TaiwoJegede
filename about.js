@@ -1,23 +1,56 @@
-// Editorial About page: local clock, timeline dots, and one-time workflow autoplay.
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function openArchive() {
+    if (location.hash === '#archive') document.getElementById('archive')?.setAttribute('open', '');
+}
+openArchive();
+addEventListener('hashchange', openArchive);
 
-const clock = document.querySelector(".ed-clock");
-const tick = () => { clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" }); };
-tick(); setInterval(tick, 30000);
+const clock = document.querySelector('.ed-clock');
+const localTime = new Intl.DateTimeFormat('en-US', { timeStyle: 'short', timeZone: 'America/Chicago' });
+const tick = () => { if (clock) clock.textContent = localTime.format(new Date()); };
+tick();
+setInterval(tick, 30000);
 
-const reached = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("is-reached");
-    reached.unobserve(entry.target);
-}), { rootMargin: "0px 0px -45% 0px" });
-document.querySelectorAll(".role").forEach((role) => reached.observe(role));
+for (const demo of document.querySelectorAll('.demo')) {
+    const frames = [...demo.querySelectorAll('li')];
+    const controls = document.createElement('nav');
+    controls.setAttribute('aria-label', demo.querySelector('figcaption')?.textContent ?? 'Sample');
+    const play = document.createElement('button');
+    const steps = document.createElement('div');
+    controls.append(steps, play);
+    demo.append(controls);
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer = 0;
 
-if (!still) {
-    const autoplay = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        autoplay.unobserve(entry.target);
-        const play = entry.target.querySelector(".motion-play");
-        if (play?.textContent.trim() === "Play workflow") play.click();
-    }), { threshold: .7 });
-    document.querySelectorAll(".motion-preview").forEach((preview) => autoplay.observe(preview));
+    /** @param {number} index */
+    function select(index, playing = false) {
+        clearTimeout(timer);
+        timer = 0;
+        if (index !== current) window.studioSound?.play('tick');
+        current = index;
+        frames.forEach((frame, i) => {
+            frame.hidden = i !== index;
+            steps.children[i].setAttribute('aria-pressed', String(i === index));
+        });
+        if (playing && index < frames.length - 1) {
+            timer = setTimeout(() => select(index + 1, true), 3300);
+        }
+        play.textContent = still.matches ? 'Next' : timer ? 'Pause' : index === 0 ? 'Play' : index === frames.length - 1 ? 'Replay' : 'Resume';
+    }
+
+    for (const [i, frame] of frames.entries()) {
+        const button = document.createElement('button');
+        button.textContent = frame.querySelector('strong')?.textContent ?? 'Step';
+        button.onclick = () => select(i);
+        steps.append(button);
+    }
+    play.onclick = () => {
+        if (still.matches) select((current + 1) % frames.length);
+        else if (timer) select(current);
+        else select(current === frames.length - 1 ? 0 : current, true);
+    };
+    still.onchange = () => select(current);
+    select(0);
+    demo.querySelector('ol')?.setAttribute('aria-live', 'polite');
+
 }
