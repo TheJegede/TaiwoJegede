@@ -144,9 +144,10 @@ body[data-scene="work"] .world-scrim { background: linear-gradient(90deg,#0b0e13
     body[data-scene="work"] .world-scrim { background: linear-gradient(transparent 20%, #0b0e13e6 46%); }
 }
 @media (max-height: 480px) {
-    .world-captions { width: min(58vw,440px); }
+    .world-captions { width: min(46vw,440px); }
     .world-scroll { display: none; }
-    .caption { background: #0b0e13e8; padding: 8px; }
+    .world-page[data-scene] .world-scrim { background: linear-gradient(#080a0ea6, transparent 80px), linear-gradient(90deg, #0b0e13f2, #0b0e13d9 min(46vw, 400px), transparent min(62vw, 540px)); }
+    .caption, .caption[data-caption="home"] { width: 100%; }
     .cap-title { font-size: 24px; }
     .cap-step { padding: 3px 0; }
     .cap-result, .cap-body { margin-top: 4px !important; }
@@ -163,4 +164,25 @@ body[data-scene="work"] .world-scrim { background: linear-gradient(90deg,#0b0e13
     .world-header { height: 56px; gap: 8px; }
     .world-captions { bottom: 16px; }
     .caption { max-height: calc(100svh - 80px); }
+}
+/* Portrait phones and tablets: the scene fills the screen and each caption carries its own shade. */
+@media (max-width: 820px) and (min-height: 481px) {
+    /* The tallest viewport, so nothing shows below the desk when the browser toolbar hides. */
+    .world-stage, .stop:last-child { height: 100lvh; }
+    .world-stops { margin-top: -100lvh; }
+    .world-page[data-scene] .world-scrim { background: linear-gradient(rgba(8, 10, 14, .72), rgba(8, 10, 14, 0) 110px); }
+    .world-captions { position: fixed; left: 0; bottom: 0; width: 100%; max-width: none; }
+    .caption, .caption[data-caption="home"] {
+        width: 100%; max-width: none; max-height: calc(100svh - 60px); pointer-events: none;
+        padding: 64px var(--edge) calc(70px + env(safe-area-inset-bottom));
+        background: linear-gradient(rgba(11, 14, 19, 0), rgba(11, 14, 19, .8) 76px, rgba(11, 14, 19, .94));
+    }
+    .caption > * { pointer-events: auto; }
+    .w-btn, .world-header .sound-toggle, .world-resume { height: 44px; }
+    .world-header .sound-toggle { width: 44px; }
+}
+/* A flick settles on an object instead of stopping between two. */
+@media (pointer: coarse) {
+    html:has(.world-page) { scroll-snap-type: y proximity; }
+    .stop { scroll-snap-align: start; }
 }

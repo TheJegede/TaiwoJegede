@@ -9,7 +9,9 @@ const captions = [...document.querySelectorAll("[data-caption]")];
 const nav = [...document.querySelectorAll("[data-nav]")];
 const $ = (selector) => document.querySelector(selector);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const narrow = matchMedia("(max-width: 820px)");
+// Both match the breakpoints in studio.css: captions sit below the scene in portrait and beside it on short screens.
+const compact = matchMedia("(max-width: 820px), (max-height: 480px)");
+const short = matchMedia("(max-height: 480px)");
 
 // Keep normal HTML links if the written portfolio can't load.
 readProfile().then(startDesk).catch(error => console.warn("Desk unavailable", error));
@@ -68,13 +70,15 @@ function startDesk({ projects, roles }) {
             about: [-1.95, 2.55, 1.0, -2.55, 2.2, -3.0, 40],
             contact: [1.15, 2.6, -.35, 1.1, 1.34, -1.0, 40],
         },
-        narrow: {
-            home: [1.05, 3.25, 4.6, .2, 1.75, -1.6, 50],
-            work: [.2, 2.05, .69, .2, 1.32, -2.15, 56],
-            experience: [-.86, 2.85, -.5, -.92, 1.38, -.82, 56],
-            activity: [-1.0, 2.9, 1.6, -1.1, 1.0, .25, 56],
-            about: [-1.75, 2.55, 1.6, -1.85, 2.05, -3.0, 56],
-            contact: [1.42, 2.45, -.48, 1.42, 1.34, -.65, 56],
+        // Phones and small tablets: the last two numbers are the degrees across and down that must stay clear of the caption.
+        compact: {
+            home: [3.2, 3.5, 3.6, -.45, 1.95, -2.0, 42, 27],
+            work: [0, 2.35, 1.1, .15, 1.66, -1.8, 32, 26],
+            experience: [-.82, 2.85, -.5, -.89, 1.38, -1.0, 27, 31],
+            book: [-1.15, 2.95, -.45, -1.23, 1.38, -1.06, 47, 34],
+            activity: [1.15, 2.6, 1.35, -1.05, 1.0, .05, 43, 40],
+            about: [-1.95, 2.55, 1.0, -2.25, 2.15, -2.9, 36, 38],
+            contact: [1.42, 2.45, -.48, 1.42, 1.34, -.88, 34, 30],
         },
     };
     const sceneOf = (stop) => projectByKey[stop.dataset.stop] ? "work" : stop.dataset.stop;
@@ -94,6 +98,7 @@ function startDesk({ projects, roles }) {
     let shownProject;
     let shownRole = -1;
     let offsets = [];
+    let views = poses.wide;
     let cameraScroll;
     let requestedFrame = null;
     let lastFrame = 0;
@@ -200,16 +205,16 @@ function startDesk({ projects, roles }) {
         setScene(sceneOf(stops[current]), stops[current]);
         if (!room) return;
 
-        const set = narrow.matches ? poses.narrow : poses.wide;
-        const from = set[sceneOf(stops[start])];
-        const to = set[sceneOf(stops[finish])];
+        const from = views[sceneOf(stops[start])];
+        const to = views[sceneOf(stops[finish])];
         // Neighbouring stops in one scene share a pose; between scenes the camera eases over the middle 60% of the gap.
         const blend = still ? Math.round(progress) : smooth(clamp((progress - .2) / .6));
-        const pose = from.map((value, i) => value + (to[i] - value) * blend);
+        const mix = (a, b, amount) => a.map((value, i) => value + (b[i] - value) * amount);
 
         // The book's leaf turns between role stops.
         let page = Math.max(0, Number(stops[start].dataset.role ?? (sceneOf(stops[start]) === "activity" ? roles.length - 1 : 0)));
-        if (stops[start].dataset.role && stops[finish].dataset.role && finish !== start) page += still ? Math.round(progress) : smooth(clamp((progress - .3) / .4));
+        const turning = stops[start].dataset.role && stops[finish].dataset.role && finish !== start;
+        if (turning) page += still ? Math.round(progress) : smooth(clamp((progress - .3) / .4));
 
         const folioTarget = Number(shownScene === "experience");
         const drawerTarget = Number(shownScene === "activity");
@@ -218,7 +223,12 @@ function startDesk({ projects, roles }) {
         folio = step(folio, folioTarget, 1150, 660);
         drawer = step(drawer, drawerTarget, 900, 600);
 
-        const density = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2100000 / (width * height)));
+        // One page fills a phone screen, so pull back to the whole book while it opens and while a page turns.
+        const pullBack = Math.max(1 - smooth(folio), turning && !still ? Math.sin(progress * Math.PI) ** 2 : 0);
+        const framed = (view) => views.book && view === views.experience ? mix(view, views.book, pullBack) : view;
+        const pose = mix(framed(from), framed(to), blend);
+
+        const density = Math.min(devicePixelRatio || 1, compact.matches ? 2 : 1.5, Math.sqrt(2100000 / (width * height)));
         room.draw(pose, folio, page, density, width, height, drawer);
         if (cameraScroll !== y || folio !== folioTarget || drawer !== drawerTarget) queueFrame();
         else lastFrame = 0;
@@ -228,10 +238,24 @@ function startDesk({ projects, roles }) {
         if (requestedFrame === null) requestedFrame = requestAnimationFrame(render);
     }
 
+    // Zoom and shift a compact view so its subject fills the space the header and caption leave free.
+    function fit(scene, pose) {
+        const caption = $(`[data-caption="${scene === "book" ? "experience" : scene}"]`);
+        const top = $(".world-header").offsetHeight;
+        const left = short.matches ? caption.getBoundingClientRect().right : 0;
+        // The home stop is one small viewport tall, so the framing holds still when the browser toolbar hides.
+        const bottom = short.matches ? $(".world-captions").getBoundingClientRect().bottom
+            : $("#home").offsetHeight - caption.offsetHeight + caption.firstElementChild.offsetTop;
+        const [across, down] = pose.slice(6).map((degrees) => 2 * Math.tan(degrees * Math.PI / 360));
+        const focal = Math.min((width - left) / across, Math.max(120, bottom - top) / down);
+        return [...pose.slice(0, 6), Math.atan(height / 2 / focal) * 360 / Math.PI, -left / 2 / width, .5 - (top + bottom) / 2 / height];
+    }
+
     function measure() {
         width = stage.clientWidth;
         height = stage.clientHeight;
         offsets = stops.map((stop) => stop.getBoundingClientRect().top + scrollY);
+        views = compact.matches ? Object.fromEntries(Object.entries(poses.compact).map(([scene, pose]) => [scene, fit(scene, pose)])) : poses.wide;
         queueFrame();
     }
 
@@ -278,5 +302,6 @@ function startDesk({ projects, roles }) {
     body.classList.add("ready");
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     showProject(projects[0].key);
+    showRole(0);
     measure();
 }

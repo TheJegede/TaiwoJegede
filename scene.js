@@ -211,7 +211,7 @@ export function createRoom(canvas, roles) {
     sky.position.set(2.4, 3.3, 2.4);
     scene.add(sky);
 
-    box(wall, 0, 2.8, -3.2, 18, 5.6, .25, scene);
+    box(wall, 0, 4, -3.2, 18, 8, .25, scene);
     box(wall, 6.9, 2.8, -1.9, .24, 5.6, 6.75, scene);
     box(matte, 0, .12, -3.03, 15, .22, .12);
     box(standard("#21170f"), 0, -.12, 0, 19, .22, 13);
@@ -808,7 +808,6 @@ export function createRoom(canvas, roles) {
                 renderer.setSize(width, height, false);
                 rendererWidth = width;
                 rendererHeight = height;
-                camera.aspect = width / height;
                 dirty = true;
             }
             if (!dirty && lift === renderedLift && page === renderedPage && drawerLift === renderedDrawer && pose.every((value, i) => value === renderedPose[i])) return;
@@ -818,7 +817,9 @@ export function createRoom(canvas, roles) {
             renderedPage = page;
             dirty = false;
             camera.fov = pose[6];
-            camera.updateProjectionMatrix();
+            // Optional shares of the width and height slide the picture clear of a caption.
+            const [shiftX = 0, shiftY = 0] = pose.slice(7);
+            camera.setViewOffset(width, height, shiftX * width, shiftY * height, width, height);
             camera.position.set(...pose.slice(0, 3));
             camera.lookAt(...pose.slice(3, 6));
             const stage = (start, end, value = lift) => {
