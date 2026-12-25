@@ -739,6 +739,10 @@ export function createRoom(canvas, roles) {
     // Real models (Poly Haven, CC0) replace the stand-ins once loaded; if the loaders fail, the stand-ins stay.
     const openDrawer = (amount) => { drawer.position.z = drawerClosed + amount * .62; };
     const ready = () => { renderer.shadowMap.needsUpdate = true; dirty = true; canvas.dispatchEvent(new Event("studio-asset")); };
+    // Fires once every texture and model has arrived or failed; the first batch can finish before the models are requested.
+    let allRequested = false;
+    const complete = () => { if (allRequested) canvas.dispatchEvent(new Event("studio-complete")); };
+    T.DefaultLoadingManager.onLoad = complete;
     const shadowed = (object) => object.traverse((part) => { if (part.isMesh) { part.castShadow = true; part.receiveShadow = true; } });
     Promise.all([
         import("three/addons/loaders/GLTFLoader.js"),
@@ -781,8 +785,13 @@ export function createRoom(canvas, roles) {
             picture.visible = false;
             ready();
         });
+        allRequested = true;
 
-    }).catch((error) => console.warn("Models unavailable; keeping the built-in desk.", error));
+    }).catch((error) => {
+        console.warn("Models unavailable; keeping the built-in desk.", error);
+        allRequested = true;
+        complete();
+    });
 
     const raycaster = new T.Raycaster();
     let renderedPose;

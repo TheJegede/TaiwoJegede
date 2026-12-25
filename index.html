@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="preload" as="image" href="media/desk-tall.webp" media="(max-width: 820px) and (min-height: 481px)" fetchpriority="high">
+    <link rel="preload" as="image" href="media/desk-wide.webp" media="(min-width: 821px), (max-height: 480px)" fetchpriority="high">
     <link rel="stylesheet" href="studio.css">
     <link rel="stylesheet" href="chat.css">
     <script type="importmap">{ "imports": { "three": "./vendor/three-r160.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
@@ -17,7 +19,7 @@
     <script type="module" src="studio.js"></script>
     <script src="assets/js/chatbot.js" defer></script>
 </head>
-<body class="world-page">
+<body class="world-page" data-scene="home">
 <a class="skip-link" href="about.html">Skip to the written portfolio</a>
 <header class="world-header">
     <a class="world-wordmark" href="#home">Taiwo Jegede</a>

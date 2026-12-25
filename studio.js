@@ -187,6 +187,7 @@ function startDesk({ projects, roles }) {
     function render(time) {
         requestedFrame = null;
         const y = scrollY;
+        if (y > 0) body.classList.add("live");
         const elapsed = Math.min(96, lastFrame ? time - lastFrame : 16.67);
         lastFrame = time;
         const still = reduce.matches || !room;
@@ -277,6 +278,8 @@ function startDesk({ projects, roles }) {
     addEventListener("scroll", queueFrame, { passive: true });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) queueFrame(); });
     canvas.addEventListener("studio-asset", queueFrame);
+    // A still of the desk stands in until the scene is complete, or the visitor scrolls. Two frames let the finished desk draw first.
+    canvas.addEventListener("studio-complete", () => requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("live"))));
     reduce.addEventListener("change", queueFrame);
     // Page keys step between stops instead of scrolling a fixed distance.
     addEventListener("keydown", (event) => {
